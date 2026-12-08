@@ -12,17 +12,6 @@ const lessons = [
     note: 'The quantities are training examples. Record what you actually applied and follow the product label.'
   },
   {
-    id: 'quickstart', title: 'Mobile quickstart', category: 'Field guide', duration: '0:30', portrait: true,
-    file: 'assets/quickstart.mp4', poster: 'assets/quickstart-poster.jpg',
-    description: 'Get signed in and find the work assigned to you.',
-    steps: [
-      'Sign in with the Angler access details Kendra provided.',
-      'If your account shows a technician selector, choose your own name.',
-      'Open Home and find your assigned visits. Confirm the correct day and customer before starting work.'
-    ],
-    note: 'The demonstration uses a sample workspace. Follow the sign-in options available in your Angler account.'
-  },
-  {
     id: 'report', title: 'Complete a service report', category: 'Field guide', duration: '0:37', portrait: true,
     file: 'assets/service-report.mp4', poster: 'assets/report-poster.jpg',
     description: 'Review the work recorded on the visit and save a clear service report.',
@@ -238,7 +227,7 @@ document.getElementById('reset-progress').addEventListener('click', () => {
 });
 
 const guideUrl = new URL('./', location.href).href;
-const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for quickstart, service reports, product sync, invoice drafts, the WDI office guide, and satellite quoting. The invoice and WDI guides require office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
+const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for service reports, product sync, invoice drafts, the WDI office guide, and satellite quoting. The invoice and WDI guides require office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
 document.getElementById('share-message').textContent = message;
 document.getElementById('print-url').textContent = guideUrl;
 let toastTimer;
