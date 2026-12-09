@@ -1,66 +1,97 @@
 const lessons = [
   {
-    id: 'chemical', title: 'Chemical logging', category: 'Field guide', duration: '1:57',
-    file: 'assets/chemical-logging.mp4', poster: 'assets/chemical-poster.jpg',
-    description: 'Record the product, amount, and treatment details for the visit.',
-    steps: [
-      'Open the correct visit, confirm the customer and address, then choose Products.',
-      'Select the product and enter the actual amount and unit, including interior and exterior amounts where applicable.',
-      'Add target pests, treatment areas, application method, and actual mixing details for mixed products.',
-      'Tap Save product to job, then review the saved entry. Use Edit to correct it.'
+    "id": "chemical",
+    "title": "Chemical logging",
+    "category": "Field guide",
+    "duration": "0:46",
+    "portrait": true,
+    "description": "Record or correct a product application in Angler’s visit screen.",
+    "steps": [
+      "Open the visit, confirm the customer and address, then choose Products.",
+      "Choose a chemical for a new application, or use Edit on a saved entry.",
+      "Record the areas treated, product amount before mixing, unit, preparation, method, and treatment location.",
+      "Check the EPA number, target pest, target area, and application date. Save product to job and review the saved entry."
     ],
-    note: 'The quantities are training examples. Record what you actually applied and follow the product label.'
+    "note": "Amounts are training examples. Record the work actually performed and follow the product label.",
+    "file": "assets/chemical-logging-angler-20261208.mp4",
+    "poster": "assets/chemical-logging-angler-20261208-poster.jpg",
+    "captions": "assets/chemical-logging-angler-20261208.vtt"
   },
   {
-    id: 'report', title: 'Complete a service report', category: 'Field guide', duration: '0:37', portrait: true,
-    file: 'assets/service-report.mp4', poster: 'assets/report-poster.jpg',
-    description: 'Review the work recorded on the visit and save a clear service report.',
-    steps: [
-      'Review the saved visit time and product entries.',
-      'Complete the required report fields with the actual service details.',
-      'Save the report, then reopen it to check your entries.',
-      'Review the PDF when available. Ask Kendra if a report needs a correction.'
+    "id": "report",
+    "title": "Complete a service report",
+    "category": "Field guide",
+    "duration": "0:51",
+    "portrait": true,
+    "description": "Finish the visit and review Angler’s service-report-only PDF.",
+    "steps": [
+      "Review the saved visit time and product applications.",
+      "In Finish Job, review the checklist, notes, visit conditions, and payment choice. The demonstration uses Do not charge now.",
+      "Complete the job, then open View → View Service Report Only PDF.",
+      "Review the customer, address, technician, date, and application details. Use Email Service Report Only when ready to send."
     ],
-    note: 'Sample training records are shown. Your Angler account may have different required fields.'
+    "note": "The report-only PDF has no invoice or payment request. Sending the report and sending an invoice are separate actions.",
+    "file": "assets/service-report-angler-20261208.mp4",
+    "poster": "assets/service-report-angler-20261208-poster.jpg",
+    "captions": "assets/service-report-angler-20261208.vtt"
   },
   {
-    id: 'sync', title: 'Product edits & sync', category: 'Field guide', duration: '0:35', portrait: true,
-    file: 'assets/product-sync.mp4', poster: 'assets/sync-poster.jpg',
-    description: 'Reconnect and confirm that a product edit has saved to the visit.',
-    steps: [
-      'Open the visit while connected and prepare it for offline use where available.',
-      'The demonstration edits an existing product entry on a downloaded visit while disconnected.',
-      'Reconnect, allow the app to sync, then reopen the visit.',
-      'Confirm that the saved amount and unit match the work performed.'
+    "id": "sync",
+    "title": "Product edits & sync",
+    "category": "Field guide",
+    "duration": "0:50",
+    "portrait": true,
+    "description": "Save a product correction offline, reconnect, and check the saved result.",
+    "steps": [
+      "Open the assigned visit while connected so its information is saved on the device.",
+      "If service drops, edit the existing product entry and save. The example changes one gram to two grams.",
+      "Reconnect, keep PestFlow open, then reopen the visit and verify the product and amount.",
+      "If More shows Saved work needs review, open it and tap Try syncing now. Ask Kendra if a change stays pending."
     ],
-    note: 'Stay online for completion notes. This demonstration covers product edits; product sync does not confirm that every other part of a visit has saved.'
+    "note": "Keep the app installed. Do not sign out or clear its storage while work is pending. A saved product does not confirm that every other part of a visit has uploaded.",
+    "file": "assets/product-sync-angler-20261208.mp4",
+    "poster": "assets/product-sync-angler-20261208-poster.jpg",
+    "captions": "assets/product-sync-angler-20261208.vtt"
   },
   {
-    id: 'invoice', title: 'Create an invoice', category: 'Office access', duration: '0:36', portrait: true,
-    file: 'assets/invoice.mp4', poster: 'assets/invoice-poster.jpg',
-    description: 'Choose a customer, add a line item, and save an invoice draft.',
-    steps: [
-      'Use an account with invoice permissions. Ask Kendra if you do not have billing access.',
-      'Choose the correct customer and add the line item.',
-      'Review the rate, quantity, and total, then save the draft.'
+    "id": "invoice",
+    "title": "Create an invoice draft",
+    "category": "Office access",
+    "duration": "0:40",
+    "portrait": true,
+    "description": "Choose a customer, review the line item, and save without sending.",
+    "steps": [
+      "Use an account with invoice permissions. Ask Kendra if you need billing access.",
+      "From Home, open Invoice and choose the customer. Check the address, dates, and One-time billing choice.",
+      "Add the service description, price, and quantity. Review the subtotal, tax, and total.",
+      "Select Angler’s configured payment provider, then Save Draft. Look for Draft saved to this customer."
     ],
-    note: 'Office access is required. The video saves a training draft; saving a draft does not send an invoice or collect a payment. Use Angler’s approved prices.'
+    "note": "The recording uses an isolated training account with payment providers disconnected. Saving the draft does not send an invoice or collect payment. Use Angler’s approved prices.",
+    "file": "assets/invoice-angler-20261208.mp4",
+    "poster": "assets/invoice-angler-20261208-poster.jpg",
+    "captions": "assets/invoice-angler-20261208.vtt"
   },
   {
-    id: 'satellite', title: 'Satellite quoting', category: 'Reference guide', duration: '2:09',
-    youtube: 'https://www.youtube-nocookie.com/embed/53AekEDq4Zs',
-    link: 'https://www.youtube.com/watch?v=53AekEDq4Zs',
-    description: 'Use the map to measure a property and prepare a quote.',
-    steps: [
-      'Watch the iPhone satellite-quoting demonstration.',
-      'Use the measurement and quoting options available in your Angler account.',
-      'Review the property and use Angler’s approved services and prices before sharing a quote.'
+    "id": "satellite",
+    "title": "Measure a property",
+    "category": "Field guide",
+    "duration": "0:42",
+    "portrait": true,
+    "description": "Find the saved address, outline the building, and attach the estimate.",
+    "steps": [
+      "Open the visit and choose Measure Property. Confirm the saved address and the house shown.",
+      "Pan and zoom, choose a category such as Building, then select Rectangle.",
+      "Tap two opposite corners. Review the area and shape; use Undo to correct an outline.",
+      "Tap Save Map Image / Attach to Job when ready. Verify measurements on site before relying on them."
     ],
-    note: 'This reference video uses a demonstration workspace. The service options and prices shown are examples.'
+    "note": "The house is a real public property in Tyler, Texas. Satellite measurements are estimates for planning and quoting.",
+    "file": "assets/satellite-angler-20261208.mp4",
+    "poster": "assets/satellite-angler-20261208-poster.jpg",
+    "captions": "assets/satellite-angler-20261208.vtt"
   }
 ];
 
-const storageKey = 'angler-training-reviewed-v2';
+const storageKey = 'angler-training-reviewed-v3';
 const validIds = new Set(lessons.map(lesson => lesson.id));
 let reviewed = new Set();
 try {
@@ -68,7 +99,11 @@ try {
   if (Array.isArray(saved)) reviewed = new Set(saved.filter(id => validIds.has(id)));
 } catch {}
 const video = document.getElementById('lesson-video');
-const embed = document.getElementById('lesson-embed');
+const captions = document.getElementById('lesson-captions');
+const playButton = document.getElementById('play-lesson');
+playButton.addEventListener('click', () => { video.play().catch(() => toast('Use the video controls to start playback.')); });
+video.addEventListener('play', () => { playButton.hidden = true; });
+video.addEventListener('ended', () => { playButton.hidden = false; document.getElementById('play-label').textContent = 'Watch again'; });
 const list = document.getElementById('lesson-list');
 const reviewButton = document.getElementById('review-button');
 const nextButton = document.getElementById('next-lesson');
@@ -144,22 +179,15 @@ function selectLesson(id, scrollToPlayer = false) {
   selectedLesson = lesson;
   mobileSelect.value = lesson.id;
   video.pause();
-  if (lesson.youtube) {
-    video.hidden = true;
-    video.removeAttribute('src');
+  playButton.hidden = false;
+  playButton.setAttribute('aria-label', `Play ${lesson.title} video`);
+  document.getElementById('play-label').textContent = 'Watch video';
+  video.poster = lesson.poster;
+  video.setAttribute('aria-label', `${lesson.title} video`);
+  if (video.getAttribute('src') !== lesson.file || captions.getAttribute('src') !== lesson.captions) {
+    captions.src = lesson.captions;
+    video.src = lesson.file;
     video.load();
-    embed.hidden = false;
-    if (embed.getAttribute('src') !== lesson.youtube) embed.src = lesson.youtube;
-  } else {
-    embed.hidden = true;
-    embed.removeAttribute('src');
-    video.hidden = false;
-    video.poster = lesson.poster;
-    video.setAttribute('aria-label', `${lesson.title} video`);
-    if (video.getAttribute('src') !== lesson.file) {
-      video.src = lesson.file;
-      video.load();
-    }
   }
   document.getElementById('media-frame').classList.toggle('is-portrait', Boolean(lesson.portrait));
   document.getElementById('lesson-title').textContent = lesson.title;
@@ -175,17 +203,9 @@ function selectLesson(id, scrollToPlayer = false) {
     return item;
   }));
   const download = document.getElementById('video-download');
-  download.href = lesson.file || lesson.link;
-  download.textContent = lesson.file ? 'Download video' : 'Watch on YouTube';
-  if (lesson.file) {
-    download.setAttribute('download', `Angler-${lesson.id}.mp4`);
-    download.removeAttribute('target');
-    download.removeAttribute('rel');
-  } else {
-    download.removeAttribute('download');
-    download.target = '_blank';
-    download.rel = 'noopener';
-  }
+  download.href = lesson.file;
+  download.textContent = 'Download video';
+  download.setAttribute('download', `Angler-${lesson.id}.mp4`);
   nextButton.disabled = index === lessons.length - 1;
   nextButton.textContent = nextButton.disabled ? 'Last lesson' : 'Next lesson';
   document.title = `${lesson.title} · Angler Training`;
@@ -216,7 +236,7 @@ document.getElementById('reset-progress').addEventListener('click', () => {
 });
 
 const guideUrl = new URL('./', location.href).href;
-const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for service reports, product sync, invoice drafts, and satellite quoting. The invoice guide requires office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
+const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for service reports, product sync, invoice drafts, and property measurement. The invoice guide requires office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
 document.getElementById('share-message').textContent = message;
 document.getElementById('print-url').textContent = guideUrl;
 let toastTimer;
