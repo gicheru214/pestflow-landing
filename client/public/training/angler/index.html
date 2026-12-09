@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#c32630">
   <link rel="canonical" href="https://pestflow.org/training/angler/">
   <link rel="icon" href="assets/angler-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261208-films">
+  <script src="app.js?v=20261208-films" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to training</a>
@@ -25,19 +25,20 @@
   <main id="main" class="page-shell">
     <section class="introduction" aria-labelledby="page-title">
       <div><p class="eyebrow">FOR THE ANGLER TEAM</p><h1 id="page-title">Your PestFlow training.</h1><p>Pick a lesson, follow along, and come back whenever you need a refresher.</p></div>
-      <span class="library-count">5 short video guides</span>
+      <span class="library-count">5 narrated guides · about 4 minutes</span>
     </section>
+    <p class="sample-note">These walkthroughs use Morgan Parker, a fictional customer, at a public property in Tyler, Texas. No treatment was performed there. Amounts and prices are training examples. English captions are available in the video player.</p>
     <div class="mobile-lesson-picker"><label for="mobile-lesson-select">Choose a lesson</label><select id="mobile-lesson-select"></select></div>
     <div class="learning-layout">
       <section class="watch-panel" aria-labelledby="lesson-title">
         <div class="player-heading"><span class="lesson-category" id="lesson-category">Field guide</span><span id="lesson-position">Lesson 1 of 5</span></div>
         <div class="media-frame" id="media-frame">
-          <video id="lesson-video" controls playsinline preload="metadata" poster="assets/chemical-poster.jpg" src="assets/chemical-logging.mp4" aria-label="Chemical logging video">Your browser does not support this video. <a href="assets/chemical-logging.mp4">Download the video</a>.</video>
-          <iframe id="lesson-embed" title="Satellite quoting video" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <video id="lesson-video" controls playsinline preload="metadata" poster="assets/chemical-logging-angler-20261208-poster.jpg" src="assets/chemical-logging-angler-20261208.mp4" aria-label="Chemical logging video"><track id="lesson-captions" kind="captions" srclang="en" label="English" src="assets/chemical-logging-angler-20261208.vtt">Your browser does not support this video. <a href="assets/chemical-logging-angler-20261208.mp4">Download the video</a>.</video>
+          <button id="play-lesson" class="play-lesson" type="button" aria-label="Play chemical logging video"><span aria-hidden="true">▶</span><span id="play-label">Watch video</span></button>
         </div>
         <div class="lesson-content">
-          <div class="lesson-title-row"><div><h2 id="lesson-title" tabindex="-1">Chemical logging</h2><p id="lesson-description">Record the product, amount, and treatment details for the visit.</p></div><span class="duration" id="lesson-duration">1:57</span></div>
-          <div class="lesson-actions"><button class="button review-button" id="review-button" aria-pressed="false"><span class="review-check" aria-hidden="true">✓</span><span id="review-label">Mark as reviewed</span></button><a id="video-download" href="assets/chemical-logging.mp4" download>Download video</a><button class="button next-button" id="next-lesson">Next lesson</button></div>
+          <div class="lesson-title-row"><div><h2 id="lesson-title" tabindex="-1">Chemical logging</h2><p id="lesson-description">Record the product, amount, and treatment details for the visit.</p></div><span class="duration" id="lesson-duration">0:46</span></div>
+          <div class="lesson-actions"><button class="button review-button" id="review-button" aria-pressed="false"><span class="review-check" aria-hidden="true">✓</span><span id="review-label">Mark as reviewed</span></button><a id="video-download" href="assets/chemical-logging-angler-20261208.mp4" download>Download video</a><button class="button next-button" id="next-lesson">Next lesson</button></div>
           <div class="steps-heading"><h3>Follow these steps</h3><span>Keep PestFlow open alongside this guide.</span></div>
           <ol class="lesson-steps" id="lesson-steps"><li>Open the correct visit, confirm the customer and address, then choose Products.</li><li>Select the product and enter the actual amount and unit, including interior and exterior amounts where applicable.</li><li>Add target pests, treatment areas, application method, and actual mixing details for mixed products.</li><li>Tap Save product to job, then review the saved entry. Use Edit to correct it.</li></ol>
           <p class="lesson-note" id="lesson-note">The quantities are training examples. Record what you actually applied and follow the product label.</p>
@@ -46,7 +47,7 @@
       <aside class="library-panel" aria-labelledby="library-title">
         <div class="library-heading"><div><p class="eyebrow">THE VIDEO LIBRARY</p><h2 id="library-title">What would you like to learn?</h2></div><span id="playlist-count">5 lessons</span></div>
         <nav id="lesson-list" aria-label="Training lessons"></nav>
-        <noscript><ul class="fallback-links"><li><a href="assets/chemical-logging.mp4">Chemical logging</a></li><li><a href="assets/service-report.mp4">Service reports</a></li><li><a href="assets/product-sync.mp4">Product edits and sync</a></li><li><a href="assets/invoice.mp4">Create an invoice</a></li><li><a href="https://www.youtube.com/watch?v=53AekEDq4Zs">Satellite quoting</a></li></ul></noscript>
+        <noscript><ul class="fallback-links"><li><a href="assets/chemical-logging-angler-20261208.mp4">Chemical logging</a></li><li><a href="assets/service-report-angler-20261208.mp4">Service reports</a></li><li><a href="assets/product-sync-angler-20261208.mp4">Product edits and sync</a></li><li><a href="assets/invoice-angler-20261208.mp4">Create an invoice</a></li><li><a href="assets/satellite-angler-20261208.mp4">Measure a property</a></li></ul></noscript>
         <div class="progress-panel"><div><span id="progress-count">0 of 5 reviewed</span><button id="reset-progress" class="text-button">Reset</button></div><progress id="progress" max="5" value="0" aria-label="Lessons reviewed"></progress><p>Your progress stays in this browser.</p></div>
       </aside>
     </div>
