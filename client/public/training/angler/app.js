@@ -47,17 +47,6 @@ const lessons = [
     note: 'Office access is required. The video saves a training draft; saving a draft does not send an invoice or collect a payment. Use Angler’s approved prices.'
   },
   {
-    id: 'wdi', title: 'WDI office guide', category: 'Office access', duration: '0:40', portrait: true,
-    file: 'assets/wdi.mp4', poster: 'assets/wdi-poster.jpg',
-    description: 'Create, save, and reopen a sample WDI draft.',
-    steps: [
-      'Open the WDI workflow using office access.',
-      'Create the draft with the correct customer and property details.',
-      'Save, reopen, and review the draft before any final issue.'
-    ],
-    note: 'Office access is required. The video shows a sample draft. Follow the forms, requirements, and permissions Kendra provides for Angler.'
-  },
-  {
     id: 'satellite', title: 'Satellite quoting', category: 'Reference guide', duration: '2:09',
     youtube: 'https://www.youtube-nocookie.com/embed/53AekEDq4Zs',
     link: 'https://www.youtube.com/watch?v=53AekEDq4Zs',
@@ -227,7 +216,7 @@ document.getElementById('reset-progress').addEventListener('click', () => {
 });
 
 const guideUrl = new URL('./', location.href).href;
-const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for service reports, product sync, invoice drafts, the WDI office guide, and satellite quoting. The invoice and WDI guides require office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
+const message = `Hi Angler Team,\n\nHere is our PestFlow training guide:\n${guideUrl}\n\nPlease start with chemical logging, then use the lesson list for service reports, product sync, invoice drafts, and satellite quoting. The invoice guide requires office access.\n\nKeep the link handy for your visits and let me know if you need help.\n\nThanks,\nKendra`;
 document.getElementById('share-message').textContent = message;
 document.getElementById('print-url').textContent = guideUrl;
 let toastTimer;
