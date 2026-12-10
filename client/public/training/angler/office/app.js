@@ -58,7 +58,7 @@
     if (lesson.kind === 'video') { download.href = lesson.file; download.textContent = 'Download video'; download.setAttribute('download', `Angler-Office-${lesson.id}.mp4`); download.removeAttribute('target'); }
     else if (lesson.kind === 'embed') { download.href = `https://www.youtube.com/watch?v=${lesson.youtube}`; download.textContent = 'Watch on YouTube ↗'; download.removeAttribute('download'); download.target = '_blank'; download.rel = 'noopener'; }
     $('mobile-lesson-select').value = lesson.id; $('next-lesson').disabled = index === lessons.length - 1; $('next-lesson').textContent = index === lessons.length - 1 ? 'Last lesson' : 'Next lesson';
-    document.title = `${lesson.title} · Avery’s Office Training`; history.replaceState(null, '', `#${lesson.id}`); progress();
+    document.title = `${lesson.title} · Office Manager Training`; history.replaceState(null, '', `#${lesson.id}`); progress();
     if (scroll) { $('lesson-title').focus({preventScroll:true}); document.querySelector('.watch-panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
   }
   play.addEventListener('click', () => video.play().catch(() => toast('Use the video controls to start playback.')));
@@ -71,7 +71,7 @@
   $('reset-progress').addEventListener('click', () => { reviewed.clear(); try {localStorage.removeItem(storageKey);} catch {} progress(); toast('Office review progress reset.'); });
   $('library-search').addEventListener('input', event => { const query = event.target.value.trim().toLowerCase(); let count = 0; for (const lesson of lessons) { const match = `${lesson.title} ${lesson.category} ${lesson.description} ${lesson.steps.join(' ')}`.toLowerCase().includes(query); buttons.get(lesson.id).hidden = !match; if (match) count++; } $('no-results').hidden = count !== 0; });
   const url = 'https://pestflow.org/training/angler/office/';
-  const message = `Hi Avery, here’s your PestFlow office training library: ${url}\n\nStart with calendar views and finding a customer, then use the guides for bulk moves, rescheduling, customer texts, routes, billing, and property measurement. Keep the link handy while you work, and ask Kendra if anything looks different.`;
+  const message = `Hi Angler team, here’s your PestFlow office manager training library: ${url}\n\nStart with calendar views and finding a customer, then use the guides for bulk moves, rescheduling, customer texts, routes, billing, and property measurement. Keep the link handy while you work, and ask Kendra if anything looks different.`;
   $('share-message').textContent = message; $('print-url').textContent = url;
   async function copy(text) {try {await navigator.clipboard.writeText(text); toast('Copied.');} catch { $('share-fallback').open = true; toast('Select and copy the message below.'); }}
   document.querySelectorAll('[data-copy-link]').forEach(button => button.addEventListener('click', () => copy(url)));
