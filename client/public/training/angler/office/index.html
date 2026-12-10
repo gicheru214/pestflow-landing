@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Avery’s Office Training · Angler × PestFlow</title>
+  <meta name="description" content="Angler’s desktop office training library: scheduling, calendar views, bulk moves, customer texts, routing, invoices, and satellite measurement.">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#bc202d">
+  <link rel="canonical" href="https://pestflow.org/training/angler/office/">
+  <link rel="icon" href="../assets/angler-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=20261209-office1">
+  <script src="app.js?v=20261209-office1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to office training</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="company-brand" href="../" aria-label="Angler team training"><img src="../assets/angler-logo.png" width="400" height="224" alt="Angler’s Pest and Termite Control"></a>
+    <div class="header-divider" aria-hidden="true"></div>
+    <div class="header-title"><span>OFFICE MANAGER TRAINING</span><p>Angler’s desktop workflow library</p></div>
+    <div class="header-actions"><button class="button secondary" data-copy-link>Copy library link</button><a class="button primary" href="https://app.pestflow.org/schedule" target="_blank" rel="noopener">Open PestFlow</a></div>
+  </div></header>
+  <main id="main" class="page-shell">
+    <section class="introduction" aria-labelledby="page-title"><div><p class="eyebrow">FOR AVERY & THE ANGLER OFFICE</p><h1 id="page-title">A smoother day at the desk.</h1><p>Find the right customer. Build the day. Keep the team moving.<br>Short videos and desk guides for the work you do every day.</p></div><span class="library-count">6 videos · 2 desk guides</span></section>
+    <div class="office-tabs" aria-label="Training libraries"><span aria-current="page">Office & desktop</span><a href="../">Technician & field training ↗</a></div>
+    <p class="sample-note">The new desktop recordings use fictional customers and technicians in an isolated Angler training workspace. Prices and dates are examples. The text demonstration stops before sending. Captions are available on the new videos.</p>
+    <div class="mobile-lesson-picker"><label for="mobile-lesson-select">Choose a lesson</label><select id="mobile-lesson-select"></select></div>
+    <div class="learning-layout">
+      <section class="watch-panel" aria-labelledby="lesson-title">
+        <div class="player-heading"><span class="lesson-category" id="lesson-category">Start here</span><span id="lesson-position">Lesson 1 of 8</span></div>
+        <div class="media-frame" id="media-frame">
+          <video id="lesson-video" controls playsinline preload="metadata" poster="assets/calendar-poster.jpg" src="assets/calendar.mp4" aria-label="Desktop calendar views video"><track id="lesson-captions" kind="captions" srclang="en" label="English" src="assets/calendar.vtt" default>Your browser does not support this video. <a href="assets/calendar.mp4">Download the video</a>.</video>
+          <button id="play-lesson" class="play-lesson" type="button" aria-label="Play desktop calendar views video"><span aria-hidden="true">▶</span><span id="play-label">Watch video</span></button>
+          <iframe id="lesson-embed" hidden title="Desktop invoicing walkthrough" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <article id="guide-card" class="guide-card" hidden><span class="eyebrow">KEEP BESIDE YOUR CALENDAR</span><span class="guide-symbol" aria-hidden="true">↗</span><h2 id="guide-heading"></h2><p id="guide-summary"></p><a class="button primary" href="#lesson-steps">Read the steps ↓</a></article>
+        </div>
+        <p id="media-error" class="media-error" role="status" hidden>This video could not load. Try the download link below, or reload the page.</p>
+        <div class="lesson-content">
+          <div class="lesson-title-row"><div><h2 id="lesson-title" tabindex="-1">Choose your calendar view</h2><p id="lesson-description">Day, Week, Month, Calendar, Stacked, and Dispatch—choose the view that fits your task.</p></div><span class="duration" id="lesson-duration"></span></div>
+          <div class="lesson-actions"><button class="button review-button" id="review-button" aria-pressed="false"><span class="review-check" aria-hidden="true">✓</span><span id="review-label">Mark as reviewed</span></button><a id="video-download" href="assets/calendar.mp4" download>Download video</a><button class="button next-button" id="next-lesson">Next lesson</button></div>
+          <div class="steps-heading"><h3>Follow these steps</h3><span>Keep PestFlow open alongside the guide.</span></div>
+          <ol class="lesson-steps" id="lesson-steps"></ol><p class="lesson-note" id="lesson-note"></p>
+        </div>
+      </section>
+      <aside class="library-panel" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">YOUR OFFICE PLAYBOOK</p><h2 id="library-title">What would you like to do?</h2></div><span>8 lessons</span></div>
+        <label class="library-search"><span class="sr-only">Search the training library</span><input id="library-search" type="search" placeholder="Find a workflow…" autocomplete="off"></label>
+        <nav id="lesson-list" aria-label="Office training lessons"></nav><p id="no-results" hidden>No matching lessons. Try “calendar”, “text”, or “route”.</p>
+        <noscript><ul class="fallback-links"><li><a href="assets/calendar.mp4">Calendar views</a></li><li><a href="assets/schedule.mp4">Find and schedule a customer</a></li><li><a href="assets/bulk.mp4">Bulk moves and reassignment</a></li><li><a href="assets/messages.mp4">Prepare a customer text</a></li><li><a href="https://www.youtube.com/watch?v=66fTza-YF8A">Desktop invoicing</a></li></ul><p>Enable JavaScript to view the complete desk guides and lesson steps.</p></noscript>
+        <div class="progress-panel"><div><span id="progress-count">0 of 8 reviewed</span><button id="reset-progress" class="text-button">Reset</button></div><progress id="progress" max="8" value="0" aria-label="Office lessons reviewed"></progress><p>Your progress stays in this browser.</p></div>
+      </aside>
+    </div>
+    <section class="field-checklist" aria-labelledby="checklist-title"><div class="checklist-intro"><span class="eyebrow">BEFORE THE TEAM HEADS OUT</span><h2 id="checklist-title">The office handoff.</h2><button class="text-button" id="print-guide">Print the office checklist</button></div><ul><li><span aria-hidden="true">✓</span>Right customer, service, and property</li><li><span aria-hidden="true">✓</span>Date, time zone, technician, and frequency checked</li><li><span aria-hidden="true">✓</span>Route order, starting point, and workload reviewed</li><li><span aria-hidden="true">✓</span>Changes saved and customer messages checked</li></ul></section>
+    <section class="support-strip"><div><h2>A screen looks different?</h2><p>Check your office permissions and the selected view. Ask Kendra before changing an existing recurring plan, price, or customer notification. For field work, use the <a href="../">technician library</a>.</p></div><div class="share-section"><button class="button secondary" id="copy-message">Copy a message for Avery</button><details id="share-fallback"><summary>View message to share</summary><p id="share-message"></p></details></div></section>
+    <footer><a href="/" aria-label="PestFlow website"><img src="../assets/pestflow.png" alt="PestFlow" width="110"></a><span>Built for Angler’s office · December 2026</span><a href="../">Technician training</a><a href="#main">Back to top</a></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <section class="print-sheet"><img src="../assets/angler-logo.png" alt="Angler’s Pest and Termite Control" width="200"><h1>Avery’s office handoff checklist</h1><ul><li>Confirm the existing customer and exact service address.</li><li>Check for an existing visit before adding another appointment.</li><li>Verify the service, approved price, and one-time or recurring frequency.</li><li>Check the date, time zone, assigned technician, and any conflicts.</li><li>Review every appointment before confirming a bulk move.</li><li>Choose whether customer notifications should be sent.</li><li>Review route stops, starting points, order, travel time, and service time.</li><li>Confirm the route is assigned and visible in Schedule.</li><li>Verify the recipient and appointment details before sending a message.</li><li>Review invoices and reports separately before delivery.</li><li>Confirm every change saved. Ask Kendra about anything uncertain.</li></ul><p id="print-url"></p></section>
+</body></html>

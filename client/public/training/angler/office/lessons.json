@@ -1,0 +1,149 @@
+[
+  {
+    "id": "calendar",
+    "title": "Choose your calendar view",
+    "category": "Start here",
+    "duration": "0:34",
+    "kind": "video",
+    "file": "assets/calendar.mp4",
+    "poster": "assets/calendar-poster.jpg",
+    "captions": "assets/calendar.vtt",
+    "description": "Find your way around Day, Week, Month, Calendar, Stacked, and Dispatch.",
+    "steps": [
+      "Open Schedule. Use Day for one working day, Week for the week, or Month for a wider planning view.",
+      "Choose Calendar for a time grid, Stacked to separate technician schedules, or Dispatch to group visits by technician and day.",
+      "Use Filter technicians to focus on a person or unassigned work. Check the displayed time zone.",
+      "Use the date arrows or Today to navigate. Toggle Map and To schedule when you need them."
+    ],
+    "note": "The recording shows fictional training appointments. Available layouts and tools depend on office permissions and enabled features."
+  },
+  {
+    "id": "schedule",
+    "title": "Find a customer & book a visit",
+    "category": "Customers & scheduling",
+    "duration": "0:37",
+    "kind": "video",
+    "file": "assets/schedule.mp4",
+    "poster": "assets/schedule-poster.jpg",
+    "captions": "assets/schedule.vtt",
+    "description": "Search saved customers, choose a service and price, and put the visit on the calendar.",
+    "steps": [
+      "In Schedule → To schedule, search by customer name, address, or phone. Confirm the exact customer and service address before choosing Add.",
+      "Choose the saved service and price, then Choose date & technician. The customer is already selected in Schedule service.",
+      "Choose One-time for a single visit. For repeat work, choose Recurring and confirm the frequency with Kendra.",
+      "Review the service, approved price, first visit date and time, time zone, and assigned technician.",
+      "Select Schedule service. Wait for saving to finish, then verify the visit on Dispatch. Check existing bookings before adding another visit."
+    ],
+    "note": "The video saves one fictional $95 one-time visit. Use Angler’s approved services and prices. A saved customer in To schedule is not a confirmed appointment until you schedule it."
+  },
+  {
+    "id": "bulk",
+    "title": "Bulk move & reassign appointments",
+    "category": "Rescheduling",
+    "duration": "0:41",
+    "kind": "video",
+    "file": "assets/bulk.mp4",
+    "poster": "assets/bulk-poster.jpg",
+    "captions": "assets/bulk.vtt",
+    "description": "Move several selected visits to a new day or technician, review, and save.",
+    "steps": [
+      "Open Bulk move from Schedule. Choose Appointments on and, if useful, narrow From technician.",
+      "Select the intended visits, up to 60 at a time. Use Select all only when the whole filtered list should move.",
+      "Enter New date and choose Assign to. Leave the date blank to reassign only, or keep the current technician when changing only the day.",
+      "Choose Review moves. Check every before-and-after date, time, technician, and any conflicts. Go Back to make corrections.",
+      "Choose Move without email, or Move & notify when customer email is available and you intend to notify. Verify the saved visits on Dispatch."
+    ],
+    "note": "The demonstration moves two fictional appointments and sends no emails. Times and durations stay the same in Central time; date-only visits stay date only. This moves selected appointments—review recurring-plan changes separately."
+  },
+  {
+    "id": "reschedule",
+    "title": "Move one visit without duplicating it",
+    "category": "Desk guide · rescheduling",
+    "duration": "2 min read",
+    "kind": "guide",
+    "symbol": "↔",
+    "description": "Use the existing appointment when a customer needs a different day or technician.",
+    "steps": [
+      "Find the existing visit in Schedule and confirm the customer, property, service, and current date. Check for other upcoming visits first.",
+      "In Dispatch, drag the scheduled visit to the intended day or technician when that control is available. Review the move before saving.",
+      "You can also use Bulk move, select only that appointment, and enter the new date or technician.",
+      "Review the old and new details and resolve any conflict. Choose whether an email should be sent, then confirm the move.",
+      "Check that the same visit is now on the intended day and technician. A single-visit move does not mean you changed the customer’s entire recurring plan."
+    ],
+    "note": "For a change to future recurring visits, confirm the intended scope with Kendra. Adding a new one-time visit creates extra work; use it only when an additional service is intended. The bulk-move video demonstrates the review and save controls."
+  },
+  {
+    "id": "messages",
+    "title": "Prepare & send a customer text",
+    "category": "Customer communication",
+    "duration": "0:40",
+    "kind": "video",
+    "file": "assets/messages.mp4",
+    "poster": "assets/messages-poster.jpg",
+    "captions": "assets/messages.vtt",
+    "description": "Choose the correct recipient, write a clear service message, and review before sending.",
+    "steps": [
+      "Open the Messages workspace and choose Start a message or + New. Select Text message.",
+      "Find the saved customer by name, phone, or email. Check the selected name and mobile number.",
+      "Write a short message with the correct visit details. Check the date, time, address, and wording.",
+      "When you intend to contact the customer, choose Send text. Check the conversation and available delivery status afterward.",
+      "Use the customer conversation for replies. Team Messages is a separate control for internal team communication."
+    ],
+    "note": "This video stops before Send text; no message is sent. The training workspace has external SMS disabled. Live sending requires Angler’s configured business number and office access. Ask Kendra if sending is unavailable."
+  },
+  {
+    "id": "routes",
+    "title": "Optimize a route & assign the day",
+    "category": "Desk guide · routing",
+    "duration": "3 min read",
+    "kind": "guide",
+    "symbol": "↗",
+    "description": "Plan the driving order, send the route to Schedule, and assign its stops to a technician.",
+    "steps": [
+      "From Schedule, choose Plan route. In Neighborhood routes, check the service-date and technician filters, then find the correct service locations.",
+      "Choose locations from the list, or circle or draw the neighborhood on the map. Check every selected address; remove stops that do not belong.",
+      "Set the starting point. For multiple trucks, review each team member and their own starting address, or the shared office base.",
+      "Choose Optimize neighborhood or the truck-route optimization control. Review the resulting stop order, driving estimates, start and finish, and stop count. Driving time excludes service time.",
+      "When the route is ready, choose Send to Schedule. This puts the planned stops in Schedule → Ready routes.",
+      "In Ready routes, choose Assign route. Set the team member, service date, departure time, minutes per stop, and any buffer between visits. Review the proposed schedule before confirming.",
+      "Verify the assigned stops and times on Dispatch. Recheck existing visits, technician capacity, and customer arrival promises before finalizing the day."
+    ],
+    "note": "This lesson is a written desk guide. Planning a route and assigning appointments are separate steps. If Maps or optimization is unavailable, ask Kendra to check access; a map with pins alone does not confirm that a route was optimized or scheduled."
+  },
+  {
+    "id": "invoice",
+    "title": "Create & review a desktop invoice",
+    "category": "Billing · existing walkthrough",
+    "duration": "Video",
+    "kind": "embed",
+    "youtube": "66fTza-YF8A",
+    "poster": "https://i.ytimg.com/vi/66fTza-YF8A/hqdefault.jpg",
+    "description": "Use the existing desktop invoicing walkthrough to prepare a bill and review delivery choices.",
+    "steps": [
+      "Open Billing → New Invoice. Choose the appropriate billing model and start with Save invoice for later while preparing it.",
+      "Choose the existing customer. Check contact details, payment terms, and due date.",
+      "Add clear service descriptions, quantities, and approved prices. Review applicable discounts, prepayment, tax, and the total.",
+      "Preview the invoice and review it. Save it for later, or deliberately choose the send option and verify the recipient before delivery."
+    ],
+    "note": "This existing desktop walkthrough uses fictional lawn-care examples. Use Angler’s services, tax settings, prices, and configured payment provider. Saving, emailing, and collecting payment are different actions."
+  },
+  {
+    "id": "satellite",
+    "title": "Satellite measurement & property diagrams",
+    "category": "Property tools · field companion",
+    "duration": "0:42",
+    "kind": "video",
+    "portrait": true,
+    "file": "../assets/satellite-angler-20261208.mp4",
+    "poster": "../assets/satellite-angler-20261208-poster.jpg",
+    "captions": "../assets/satellite-angler-20261208.vtt",
+    "description": "Review Angler’s existing measurement video, with an office reference for finding property tools.",
+    "steps": [
+      "On desktop, open More → Property Diagrams when available. Find the correct customer or property and verify the service address.",
+      "The companion video shows the field entry: open the visit → Measure Property. Confirm the address and the building shown.",
+      "Pan and zoom, select a category such as Building, then choose a drawing tool. With Rectangle, select two opposite corners.",
+      "Review the outline and area; use Undo to correct the shape. Save the map or attach it to the job from the available property-tool screen."
+    ],
+    "note": "The companion video shows the field screen. Desktop property tools can have different controls. The example uses a fictional customer at a public Texas property; no treatment was performed. Satellite measurements are estimates—verify them on site before relying on them."
+  }
+]
