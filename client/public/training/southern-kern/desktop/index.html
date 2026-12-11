@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Desktop Training · Southern Kern × PestFlow</title>
+  <meta name="description" content="Southern Kern’s desktop office training library: customer intake, scheduling, bulk rescheduling, invoicing, full check payments, and billing follow-up.">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0344ed">
+  <link rel="canonical" href="https://pestflow.org/training/southern-kern/desktop/">
+  <link rel="icon" href="assets/southern-kern-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=20261211-joseph1">
+  <script src="app.js?v=20261211-joseph1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to office training</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="company-brand" href="#main" aria-label="Southern Kern desktop training"><img src="assets/southern-kern-logo.jpg" width="400" height="224" alt="Southern Kern Pest Management"></a>
+    <div class="header-divider" aria-hidden="true"></div>
+    <div class="header-title"><span>DESKTOP TRAINING</span><p>Southern Kern’s desktop workflow library</p></div>
+    <div class="header-actions"><button class="button secondary" data-copy-link>Copy library link</button><a class="button primary" href="https://app.pestflow.org/schedule?desktop=true" target="_blank" rel="noopener">Open PestFlow</a></div>
+  </div></header>
+  <main id="main" class="page-shell">
+    <section class="introduction" aria-labelledby="page-title"><div><p class="eyebrow">FOR JOSEPH & THE SOUTHERN KERN OFFICE</p><h1 id="page-title">Your desktop, step by step.</h1><p>Find the right customer. Build the day. Keep the team moving.<br>Short narrated videos for the work you do every day.</p></div><span class="library-count">7 desktop videos</span></section>
+    <p class="sample-note"><strong>Made for Southern Kern.</strong> All recordings use fictional customers in staging. Prices and dates are examples. Follow the steps in your production account with your real customer details. Narrated with ElevenLabs, with English captions.</p>
+    <div class="mobile-lesson-picker"><label for="mobile-lesson-select">Choose a lesson</label><select id="mobile-lesson-select"></select></div>
+    <div class="learning-layout">
+      <section class="watch-panel" aria-labelledby="lesson-title">
+        <div class="player-heading"><span class="lesson-category" id="lesson-category">Start here</span><span id="lesson-position">Lesson 1 of 7</span></div>
+        <div class="media-frame" id="media-frame">
+          <video id="lesson-video" controls playsinline preload="metadata" poster="assets/calendar-poster.jpg" src="assets/calendar.mp4" aria-label="Desktop calendar views video"><track id="lesson-captions" kind="captions" srclang="en" label="English" src="assets/calendar.vtt" default>Your browser does not support this video. <a href="assets/calendar.mp4">Download the video</a>.</video>
+          <button id="play-lesson" class="play-lesson" type="button" aria-label="Play desktop calendar views video"><span aria-hidden="true">▶</span><span id="play-label">Watch video</span></button>
+          <iframe id="lesson-embed" hidden title="Desktop invoicing walkthrough" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <article id="guide-card" class="guide-card" hidden><span class="eyebrow">KEEP BESIDE YOUR CALENDAR</span><span class="guide-symbol" aria-hidden="true">↗</span><h2 id="guide-heading"></h2><p id="guide-summary"></p><a class="button primary" href="#lesson-steps">Read the steps ↓</a></article>
+        </div>
+        <p id="media-error" class="media-error" role="status" hidden>This video could not load. Try the download link below, or reload the page.</p>
+        <div class="lesson-content">
+          <div class="lesson-title-row"><div><h2 id="lesson-title" tabindex="-1">Choose your calendar view</h2><p id="lesson-description">Day, Week, Month, Calendar, Stacked, and Dispatch—choose the view that fits your task.</p></div><span class="duration" id="lesson-duration"></span></div>
+          <div class="lesson-actions"><button class="button review-button" id="review-button" aria-pressed="false"><span class="review-check" aria-hidden="true">✓</span><span id="review-label">Mark as reviewed</span></button><a id="video-download" href="assets/calendar.mp4" download>Download video</a><button class="button next-button" id="next-lesson">Next lesson</button></div>
+          <div class="steps-heading"><h3>Follow these steps</h3><span>Keep PestFlow open alongside the guide.</span></div>
+          <ol class="lesson-steps" id="lesson-steps"></ol><p class="lesson-note" id="lesson-note"></p>
+        </div>
+      </section>
+      <aside class="library-panel" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">YOUR OFFICE PLAYBOOK</p><h2 id="library-title">What would you like to do?</h2></div><span>7 lessons</span></div>
+        <label class="library-search"><span class="sr-only">Search the training library</span><input id="library-search" type="search" placeholder="Find a workflow…" autocomplete="off"></label>
+        <nav id="lesson-list" aria-label="Office training lessons"></nav><p id="no-results" hidden>No matching lessons. Try “check”, “invoice”, or “reschedule”.</p>
+        <noscript><p>Enable JavaScript to choose lessons, or <a href="assets/calendar.mp4">watch the desktop introduction</a>.</p></noscript>
+        <div class="progress-panel"><div><span id="progress-count">0 of 7 reviewed</span><button id="reset-progress" class="text-button">Reset</button></div><progress id="progress" max="7" value="0" aria-label="Office lessons reviewed"></progress><p>Your progress stays in this browser.</p></div>
+      </aside>
+    </div>
+    <section class="field-checklist" aria-labelledby="checklist-title"><div class="checklist-intro"><span class="eyebrow">BEFORE THE TEAM HEADS OUT</span><h2 id="checklist-title">The office handoff.</h2><button class="text-button" id="print-guide">Print the office checklist</button></div><ul><li><span aria-hidden="true">✓</span>Right customer, service, and property</li><li><span aria-hidden="true">✓</span>Date, time zone, technician, and frequency checked</li><li><span aria-hidden="true">✓</span>Invoice amount, due date, and payment method checked</li><li><span aria-hidden="true">✓</span>Saved changes and payment receipts verified</li></ul></section>
+    <section class="support-strip"><div><h2>A screen looks different?</h2><p>Check your selected view, customer, and office permissions. If something still looks different, contact PestFlow for help with that screen.</p></div><div class="share-section"><button class="button secondary" id="copy-message">Copy a team message</button><details id="share-fallback"><summary>View message to share</summary><p id="share-message"></p></details></div></section>
+    <footer><a href="/" aria-label="PestFlow website"><img src="/assets/pestflow-shield-transparent.png" alt="PestFlow" width="42"></a><span>Built for Southern Kern’s office · December 2026</span><a href="https://app.pestflow.org/schedule?desktop=true">Open desktop PestFlow</a><a href="#main">Back to top</a></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <section class="print-sheet"><img src="assets/southern-kern-logo.jpg" alt="Southern Kern Pest Management" width="200"><h1>Desktop handoff checklist</h1><ul><li>Confirm the existing customer and exact service address.</li><li>Check for an existing visit before adding another appointment.</li><li>Verify the service, approved price, and one-time or recurring frequency.</li><li>Check the date, time zone, assigned technician, and any conflicts.</li><li>Review every appointment before confirming a bulk move.</li><li>Choose whether customer notifications should be sent.</li><li>Review the correct invoice number, amount, and due date.</li><li>Record checks only after receipt, then verify the saved paid status.</li><li>Verify the recipient and appointment details before sending a message.</li><li>Review invoices and reports separately before delivery.</li><li>Confirm every change saved. Contact PestFlow if anything looks different.</li></ul><p id="print-url"></p></section>
+</body></html>

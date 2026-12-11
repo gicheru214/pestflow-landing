@@ -1,0 +1,63 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.619
+Record a check only after you have received it.
+
+00:00:02.619 --> 00:00:05.600
+This demonstration uses a fictional staging
+invoice.
+
+00:00:05.600 --> 00:00:08.118
+Open Customers and choose the correct customer,
+then open Billing.
+
+00:00:08.118 --> 00:00:13.921
+In Invoices and payments, find the unpaid invoice
+and check its number and full
+
+00:00:13.921 --> 00:00:14.335
+amount.
+
+00:00:14.335 --> 00:00:14.719
+Choose Mark payment complete.
+
+00:00:14.719 --> 00:00:16.158
+Keep Payment method set to Check.
+
+00:00:16.158 --> 00:00:21.540
+Review the full balance, enter the check number
+if you have it, and choose
+
+00:00:21.540 --> 00:00:22.694
+the date received.
+
+00:00:22.694 --> 00:00:26.108
+Select Mark payment complete once and wait for
+confirmation.
+
+00:00:26.108 --> 00:00:27.148
+When Payment complete appears, choose Done.
+
+00:00:27.148 --> 00:00:32.511
+Open All invoices and check that the invoice is
+paid by check with the
+
+00:00:32.511 --> 00:00:33.277
+correct reference.
+
+00:00:33.277 --> 00:00:34.344
+Reopen Billing to verify it saved.
+
+00:00:34.344 --> 00:00:35.539
+This records the full payment in PestFlow.
+
+00:00:35.539 --> 00:00:40.437
+It does not deposit the check or charge a card.
+
+00:00:40.437 --> 00:00:44.602
+Cash is available for a full cash payment; this
+Southern Kern workflow does not
+
+00:00:44.602 --> 00:00:45.793
+record a partial payment.
+
