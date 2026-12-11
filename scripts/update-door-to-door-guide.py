@@ -1,7 +1,7 @@
 """Add the desktop estimate workflow to the existing, approved field guide.
 
 Usage: python update-door-to-door-guide.py ORIGINAL_PDF OUTPUT_PDF
-Requires reportlab and pypdf. Keeps the original artwork and six field pages.
+Requires reportlab and pypdf. Keeps the original artwork and six field pages, with three practical sales pages.
 """
 import io
 import sys
@@ -14,6 +14,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
 
 W, H = 960, 540
+TOTAL = 12
 GREEN = HexColor('#123b18')
 INK = HexColor('#173016')
 ACCENT = HexColor('#2f8714')
@@ -53,7 +54,7 @@ def footer(c, n):
     c.setStrokeColor(LINE)
     c.line(46, 34, 914, 34)
     para(c, 'PESTFLOW | FIELD GUIDE', 46, 513, 400, 8, MUTED)
-    para(c, f'{n:02} / 10', 870, 513, 60, 8, MUTED)
+    para(c, f'{n:02} / {TOTAL}', 870, 513, 60, 8, MUTED)
 
 
 def supplements():
@@ -76,36 +77,13 @@ def supplements():
     step(c, 4, 'Preview the PDF, then send',
          'In the saved estimate row, open <b>PDF</b> and check the customer, scope and price. '
          'Click <b>Send email</b>. Confirm success and note the send time. Use <b>Resend email</b> when needed.', 508, 338)
+    rect(c, 46, 447, 868, 42, PALE)
+    para(c, '<b>After sending:</b> follow up at the agreed time. Check Services &gt; Email Activity where available. An open can be automatic; it is not acceptance. Open value means pipeline value. If individual open evidence is unavailable, ask directly.', 60, 453, 838, 11)
     footer(c, 2)
     c.showPage()
 
-    heading(c, 'START HERE / OPENS AND FOLLOW-UP', 'Keep the estimate moving after the knock.',
-            'Check available email activity, then follow up until you have a clear response or next action.')
-    step(c, 1, 'Check the send and delivery',
-         'Return to <b>Estimates</b> and find the prospect. Confirm the estimate was sent. '
-         'For delivery history, open <b>Services &gt; Email Activity</b> '
-         '(Services may be under <b>More</b>). Match the recipient, subject and send time.', 46, 161)
-    step(c, 2, 'Use open activity carefully',
-         'PestFlow can record email opens and clicks where tracking is available. '
-         'Email Activity shows an <b>Opened / clicked</b> total. An aggregate total does not prove '
-         'that this prospect opened this estimate.', 46, 302)
-    step(c, 3, 'No open recorded? Follow up',
-         'Keep following up at the agreed intervals. Confirm the email address, ask them to check spam, '
-         'and use <b>Resend email</b> if they need it. If no per-estimate open is visible, '
-         'use a direct reply or agreed callback instead of guessing.', 508, 161)
-    step(c, 4, 'Opened? Ask for the next step',
-         'Ask about the scope, price or visit timing. Record accepted, declined, or the next callback. '
-         'When ready, confirm the agreement and schedule in <b>Customer Intake</b>. '
-         'Honor a request to stop contact.', 508, 302)
-    rect(c, 46, 441, 868, 47, PALE)
-    para(c, '<b>Read the signal correctly:</b> an email open can be automatic; it does not prove the PDF '
-         'was read or the estimate accepted. <b>Open value</b> in Estimates means pipeline value, not email opens.',
-         60, 450, 838, 12)
-    footer(c, 3)
-    c.showPage()
-
     heading(c, 'START HERE / FILLABLE FOLLOW-UP FORM', 'One interested household. One next action.',
-            'Fill this in on desktop or print a copy. Update it after each estimate send, reply or callback.')
+            'Fill this in on desktop or print a copy. Use it for a proposal, an inspection request, or a promised callback.')
     form = c.acroForm
     def field(name, label, x, y, w, h=29):
         para(c, label, x, y, w, 10, MUTED, True)
@@ -117,16 +95,100 @@ def supplements():
     field('email', 'CONFIRMED EMAIL', 46, 224, 270)
     field('phone_permission', 'PHONE / PERMISSION TO FOLLOW UP', 338, 224, 270)
     field('concern', 'PEST CONCERN / SCOPE', 630, 224, 284)
-    field('estimate', 'ESTIMATE TITLE / REFERENCE', 46, 293, 270)
+    field('estimate', 'PROPOSAL / INSPECTION / REFERENCE', 46, 293, 270)
     field('sent', 'SENT / RESENT AT', 338, 293, 270)
-    field('activity', 'OPEN / CLICK EVIDENCE OR UNKNOWN', 630, 293, 284)
+    field('activity', 'CUSTOMER CONCERN / DECISION', 630, 293, 284)
     field('outcome', 'LATEST REPLY / OUTCOME', 46, 362, 270)
     field('owner', 'FOLLOW-UP OWNER', 338, 362, 270)
     field('next', 'EXACT NEXT ACTION / DATE / TIME', 630, 362, 284)
-    para(c, '<b>Before leaving:</b> "May I email the estimate to [address] and follow up at [time]?" '
-         'If no estimate is ready, record the inspection or callback instead. '
-         'No open activity can exist for an estimate that has not been sent.', 46, 442, 868, 12, MUTED)
-    footer(c, 4)
+    para(c, '<b>Before leaving:</b> agree on who will contact the homeowner, through which channel, and at what time. Record a clear next action even when the household is not ready to buy.', 46, 442, 868, 12, MUTED)
+    footer(c, 3)
+    c.showPage()
+    c.save()
+    out.seek(0)
+    return PdfReader(out)
+
+
+def reading(c, label, url, y=480):
+    para(c, f'Further reading: <a href="{url}" color="#2f8714">{label}</a>',
+         46, y, 866, 9, MUTED)
+
+
+def neighborhood_pages():
+    out = io.BytesIO()
+    c = canvas.Canvas(out, pagesize=(W, H))
+    heading(c, 'FIELD PLAYBOOK / CHOOSE THE NEIGHBORHOOD',
+            'Choose a pocket you can win and service.',
+            'Test a small, connected group of occupied streets before spreading across a whole town.')
+    step(c, 1, 'Start beside work you already do',
+         'Mark current customers and recurring service days. Prioritize nearby streets that fit the same '
+         'technician, service type and realistic arrival window. Check actual road access, not just distance on a map.', 46, 163)
+    step(c, 2, 'Test new subdivisions thoughtfully',
+         'New residents may welcome a local introduction and guidance on regional pests. Ask what coverage '
+         'they already have, including builder-arranged service. Favor occupied homes and public access; '
+         'a new development is a hypothesis to test, not a guaranteed winner.', 46, 304)
+    step(c, 3, 'Match the offer to the actual home',
+         'Ask about observed pests and current service. For lawn or other home services, ask about the '
+         'specific maintenance need. Choose a service you can deliver well; avoid assuming every home '
+         'needs the same package.', 508, 163)
+    step(c, 4, 'Compare two small test areas',
+         'Give each a similar amount of canvassing time. Record conversations, qualified callbacks, '
+         'completed first visits and extra service miles. Include established neighborhoods in the test; '
+         'compare the work you keep, not just doors knocked.', 508, 304)
+    reading(c, 'NPMA: regional pest needs when moving to a new home',
+            'https://www.pestworld.org/multimedia-center/press-releases/moving-across-state-lines-which-pests-to-expect-in-your-new-home/')
+    footer(c, 10)
+    c.showPage()
+
+    heading(c, 'FIELD PLAYBOOK / WIN THE BLOCK', 'Sell the next stop close to the last one.',
+            'Nearby customers can mean fewer miles, lower fuel use and more of the day spent doing jobs.')
+    step(c, 1, 'Expand around a real service stop',
+         'After a good visit, ask for a nearby introduction. With permission, use a yard sign or leave a '
+         'useful card. Work adjacent streets before opening a distant pocket. Never name a customer '
+         'or claim a neighbor signed up without permission.', 46, 160)
+    step(c, 2, 'Give the neighborhood a service day',
+         'Offer the days and windows your route can actually support. Group compatible recurring visits '
+         'when customers agree. Keep time for travel, gates, setup and callbacks; a full calendar '
+         'is not the same as a workable route.', 46, 299)
+    rect(c, 508, 160, 406, 271, PALE)
+    para(c, 'ILLUSTRATION / EIGHT SERVICE STOPS', 526, 177, 365, 10, ACCENT, True)
+    para(c, 'Seven between-stop drives', 526, 204, 365, 22, GREEN, True)
+    para(c, 'Scattered: 7 x 15 minutes = <b>105 minutes</b><br/>'
+         'Clustered: 7 x 5 minutes = <b>35 minutes</b>', 526, 246, 365, 15)
+    para(c, '70 minutes recovered', 526, 310, 365, 27, GREEN, True)
+    para(c, 'That could create room for one 45-minute visit plus a buffer. '
+         'It is capacity, not a guaranteed extra booking. First and last drives are excluded.',
+         526, 357, 365, 12, MUTED)
+    para(c, '<b>Measure the saving:</b> track total route miles, gallons used and service hours. '
+         'Price distant work for its real travel cost; do not discount away the benefit of a tighter route.',
+         46, 446, 866, 12, MUTED)
+    reading(c, 'PestPac: group nearby visits to reduce windshield time',
+            'https://www.pestpac.com/blog/pest-control-routing-optimization-guide', 483)
+    footer(c, 11)
+    c.showPage()
+
+    heading(c, 'FIELD PLAYBOOK / TRUST AND A WEEKLY SCORECARD',
+            'Leave a useful impression. Keep the right work.',
+            'A good route grows through clear promises, completed service and households that want you back.')
+    step(c, 1, 'Ask for a short conversation',
+         'Identify yourself and your company, then ask if now is a good time. Stand back from the door. '
+         'Respect signs and a clear no. If they are busy, ask whether they want one specific callback '
+         'rather than repeatedly knocking.', 46, 160)
+    step(c, 2, 'Inspect before promising a fix',
+         'Ask what they saw, where, when and what has already been tried. Offer an appropriate inspection '
+         'and one useful prevention tip. Describe scope, price, visit frequency and exclusions clearly. '
+         'Do not diagnose an infestation from the sidewalk.', 46, 304)
+    step(c, 3, 'Handle hesitation without pressure',
+         '<b>Already have a provider?</b> Ask what is working and whether anything is missing. '
+         '<b>Need to think?</b> Leave clear written details and agree on a follow-up. '
+         '<b>Ready?</b> Confirm service capacity and preparation before promising a date.', 508, 160)
+    step(c, 4, 'Review each pocket once a week',
+         'Count conversations, qualified next steps, completed first visits, cancellations and accounts '
+         'still active after 30 days. Compare canvassing hours, acquisition cost and service miles per '
+         'stop. Return to pockets that produce serviceable customers, not just signatures.', 508, 304)
+    reading(c, 'UF/IFAS: inspections, clear service terms and prevention advice',
+            'https://ask.ifas.ufl.edu/publication/IN1269')
+    footer(c, 12)
     c.showPage()
     c.save()
     out.seek(0)
@@ -138,12 +200,12 @@ def overlay(page_number, cover=False):
     c = canvas.Canvas(buf, pagesize=(W, H))
     # Original artwork has a dark green gradient. Cover only its page counter.
     rect(c, 866, 510, 52, 20, HexColor('#194811'))
-    para(c, f'{page_number:02} / 10', 890, 515, 55, 7, white)
+    para(c, f'{page_number:02} / {TOTAL}', 890, 515, 55, 7, white)
     if cover:
         rect(c, 43, 311, 500, 158, HexColor('#10330d'))
-        para(c, 'Go door-to-door. Send PestFlow estimates.<br/>Check activity and follow up.',
+        para(c, 'Choose the right streets. Win nearby homes.<br/>Build a route worth servicing.',
              46, 322, 485, 17, white, True)
-        para(c, 'START HERE: Desktop steps p. 2 | Opens &amp; follow-up p. 3<br/>Fillable lead form p. 4 | Route and doorstep guide pp. 5-10',
+        para(c, 'Desktop steps p. 2 | Fillable lead form p. 3<br/>Field guide pp. 4-9 | Neighborhood sales playbook pp. 10-12',
              46, 397, 485, 12, HexColor('#a9db8f'))
     c.save()
     buf.seek(0)
@@ -158,22 +220,24 @@ def main():
     writer.add_page(original.pages[0])
     writer.pages[0].merge_page(overlay(1, True))
     writer.append(supplements())
-    for n, page in enumerate(original.pages[1:], 5):
+    for n, page in enumerate(original.pages[1:], 4):
         writer.add_page(page)
         writer.pages[-1].merge_page(overlay(n))
-    writer.add_metadata({'/Title': 'PestFlow Door-to-Door Field Guide - Desktop Estimates and Follow-Up',
-                         '/Author': 'PestFlow', '/Subject': 'Updated December 10, 2026'})
+    writer.append(neighborhood_pages())
+    writer.add_metadata({'/Title': 'PestFlow Door-to-Door Field Guide - Neighborhood Sales and Route Density',
+                         '/Author': 'PestFlow', '/Subject': 'Updated December 11, 2026'})
     for title, page in [('Start here', 0), ('Desktop: send an estimate', 1),
-                        ('Opens and follow-up', 2), ('Fillable lead form', 3),
-                        ('Route, conversation and handoff', 4)]:
-        writer.add_outline_item(title, page)
+                        ('Fillable lead form', 2), ('Route, conversation and handoff', 3),
+                        ('Choose neighborhoods', 9), ('Build route density', 10),
+                        ('Earn trust and measure results', 11)]:
+        writer.add_outline_item(title=title, page_number=page)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('wb') as f:
         writer.write(f)
     check = PdfReader(target)
-    assert len(check.pages) == 10
+    assert len(check.pages) == TOTAL
     assert len(check.get_fields() or {}) == 11
-    print(f'Wrote {target}: 10 pages, 11 fillable fields')
+    print(f'Wrote {target}: 12 pages, 11 fillable fields')
 
 
 if __name__ == '__main__':
