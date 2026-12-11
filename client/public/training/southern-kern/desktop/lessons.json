@@ -1,0 +1,198 @@
+[
+  {
+    "id": "calendar",
+    "title": "Find your way around desktop",
+    "category": "Start here",
+    "description": "Choose calendar views, dates, and the right customer.",
+    "duration": "0:40",
+    "kind": "video",
+    "file": "assets/calendar.mp4",
+    "poster": "assets/calendar-poster.jpg",
+    "captions": "assets/calendar.vtt",
+    "steps": [
+      "Open Schedule and choose Day, Week, or Month.",
+      "Choose Calendar, Stacked, or Dispatch for the task.",
+      "Filter technicians and check Pacific time.",
+      "Find saved customers in Customers; check the service location before making changes."
+    ],
+    "note": "The examples are fictional and recorded in staging. Menu choices depend on your office permissions.",
+    "keywords": [
+      "day",
+      "week",
+      "month",
+      "dispatch",
+      "stacked",
+      "calendar",
+      "navigation"
+    ]
+  },
+  {
+    "id": "customer",
+    "title": "Add a customer without scheduling",
+    "category": "Customer intake",
+    "description": "Save customer details now and schedule their first visit later.",
+    "duration": "0:39",
+    "kind": "video",
+    "file": "assets/customer.mp4",
+    "poster": "assets/customer-poster.jpg",
+    "captions": "assets/customer.vtt",
+    "steps": [
+      "Choose Customer Intake, then Residential or Commercial.",
+      "Enter the customer’s name, contact details, and service address.",
+      "Review the location, source, and tags.",
+      "Choose Save customer only, wait for confirmation, and find the saved record in Customers."
+    ],
+    "note": "Saving a customer alone does not book a visit or create an invoice.",
+    "keywords": [
+      "new",
+      "add",
+      "intake",
+      "customer",
+      "save",
+      "address",
+      "location"
+    ]
+  },
+  {
+    "id": "schedule",
+    "title": "Book the first visit & set frequency",
+    "category": "Scheduling",
+    "description": "Choose the service, price, first date, and frequency.",
+    "duration": "1:01",
+    "kind": "video",
+    "file": "assets/schedule.mp4",
+    "poster": "assets/schedule-poster.jpg",
+    "captions": "assets/schedule.vtt",
+    "steps": [
+      "In Schedule → To schedule, search for the saved customer and confirm the address. Choose Add if they are not already selected.",
+      "Choose the service, then drag the customer card onto the intended technician’s calendar day.",
+      "In Schedule service, review the address, price per visit, first date, Pacific time, and assigned technician. Choose One-time or Recurring and the agreed frequency.",
+      "Review the next due date. Choose Save visit & customer documents, then Finish with work order only if no invoice is needed yet.",
+      "Verify the visit on Dispatch. Open the customer’s Work orders tab to review the saved plan."
+    ],
+    "note": "The demonstration books a fictional $125 quarterly service. The next due occurrence returns to To schedule for that week. Service frequency, invoice frequency, memberships, and automatic payments are separate settings.",
+    "keywords": [
+      "quarterly",
+      "recurring",
+      "plan",
+      "one-time",
+      "frequency",
+      "appointment",
+      "book",
+      "service"
+    ]
+  },
+  {
+    "id": "bulk",
+    "title": "Bulk reschedule appointments",
+    "category": "Rescheduling",
+    "description": "Move selected visits to a new day or technician in Pacific time.",
+    "duration": "0:58",
+    "kind": "video",
+    "file": "assets/bulk.mp4",
+    "poster": "assets/bulk-poster.jpg",
+    "captions": "assets/bulk.vtt",
+    "steps": [
+      "Open Bulk move in Schedule and select the intended appointment checkboxes, up to 60.",
+      "Choose Date only, Technician only, or Date and technician; enter the destination.",
+      "Review every before-and-after date, time, technician, and conflict.",
+      "Choose Move without email, or deliberately choose Move & notify when available.",
+      "Verify that the same visits appear on their new day."
+    ],
+    "note": "The demonstration saves two fictional visits without sending emails. It changes selected appointments, not every future visit in a recurring plan. The office-only account is excluded from assignment choices.",
+    "keywords": [
+      "reschedule",
+      "move",
+      "reassign",
+      "technician",
+      "weather",
+      "bulk",
+      "appointments"
+    ]
+  },
+  {
+    "id": "invoice",
+    "title": "Create & review an invoice",
+    "category": "Billing",
+    "description": "Build an invoice, check the amount, and save it before delivery.",
+    "duration": "0:56",
+    "kind": "video",
+    "file": "assets/invoice.mp4",
+    "poster": "assets/invoice-poster.jpg",
+    "captions": "assets/invoice.vtt",
+    "steps": [
+      "Open Billing → New Invoice and choose the existing customer.",
+      "Confirm the billing model, invoice date, terms, and due date.",
+      "Add the service description, quantity, and approved price; review tax and the total.",
+      "Preview the invoice, then save it for later.",
+      "Before sending, verify the recipient and deliberately choose the delivery option."
+    ],
+    "note": "The staging lesson saves an invoice without contacting anyone. Saving, sending, and collecting payment are separate actions. Use your configured Stripe or Square account for online payments.",
+    "keywords": [
+      "bill",
+      "invoice",
+      "price",
+      "tax",
+      "discount",
+      "payment terms",
+      "due date",
+      "send"
+    ]
+  },
+  {
+    "id": "check",
+    "title": "Record a full check payment",
+    "category": "Checks & receipts",
+    "description": "Mark a saved invoice paid after receiving the customer’s check.",
+    "duration": "0:46",
+    "kind": "video",
+    "file": "assets/check.mp4",
+    "poster": "assets/check-poster.jpg",
+    "captions": "assets/check.vtt",
+    "steps": [
+      "Open the customer → Billing → Invoices & payments.",
+      "Confirm the unpaid invoice number and amount, then choose Mark payment complete.",
+      "Choose Check, enter the optional check number, and set Date received.",
+      "Confirm once and wait for Payment complete; choose Done.",
+      "Open All invoices and reopen Billing to verify the saved paid status and reference."
+    ],
+    "note": "Records the full balance on that invoice only. It does not deposit the check or charge a card. Southern Kern’s workflow supports full cash or check payments; partial payments and Zelle are not part of this lesson.",
+    "keywords": [
+      "check",
+      "cash",
+      "receipt",
+      "payment",
+      "full balance",
+      "mark paid"
+    ]
+  },
+  {
+    "id": "billing",
+    "title": "Review balances & follow up",
+    "category": "Billing follow-up",
+    "description": "Find unpaid work, review invoice status, and check payment history.",
+    "duration": "0:56",
+    "kind": "video",
+    "file": "assets/billing.mp4",
+    "poster": "assets/billing-poster.jpg",
+    "captions": "assets/billing.vtt",
+    "steps": [
+      "Open Billing and review invoice statuses and outstanding balances.",
+      "Search for the customer or invoice and confirm the service details.",
+      "Open the customer’s Billing tab to review unpaid and paid invoices.",
+      "Check the saved receipt, method, date, and reference before following up.",
+      "Before resending, verify the recipient and confirm the invoice still has a balance."
+    ],
+    "note": "A saved invoice is not proof it was sent, and a sent invoice is not proof of payment. The training example does not email, text, or charge a customer.",
+    "keywords": [
+      "balance",
+      "paid",
+      "unpaid",
+      "history",
+      "follow-up",
+      "receipt",
+      "billing",
+      "collection"
+    ]
+  }
+]
