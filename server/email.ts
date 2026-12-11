@@ -104,10 +104,11 @@ export function buildDoorToDoorGuideEmail(to: string, firstName = "") {
       <div style="padding:28px 30px;background:#123b24;color:#fff"><div style="font-size:13px;font-weight:800;letter-spacing:.12em;color:#86efac">PESTFLOW</div>
       <h1 style="margin:10px 0 0;font-size:27px;line-height:1.2">How to Turn Doorstep Interest Into Booked Pest Jobs</h1></div>
       <div style="padding:30px;border:1px solid #dce7df;border-top:0"><p>${greeting}</p>
-      <p>Here is the field guide you requested. It covers serviceable routes, better questions at the door, and a reliable handoff from the sale to the first visit.</p>
+      <p>Here is the field guide you requested. Go door-to-door, send interested homeowners a PestFlow estimate, and follow up on unanswered estimates.</p>
+      <p><strong>Start on page 2:</strong> send an estimate from desktop before a job is booked. Page 3 explains available open activity and follow-up; page 4 is a fillable lead form. The route, doorstep conversation, and handoff guidance follows.</p>
       <a href="${DOOR_TO_DOOR_GUIDE_URL}" style="display:block;margin:22px 0;padding:15px 20px;background:#2f8714;color:#fff;text-decoration:none;text-align:center;font-weight:800">Download the free eBook</a>
       <p style="font-size:13px;color:#5c6a61">The PDF is attached so you can also keep or print it.</p></div></div>`,
-    text: `Hi ${firstName.trim() || "there"},\n\nYour PestFlow door-to-door field guide is ready: ${DOOR_TO_DOOR_GUIDE_URL}\n\nThe PDF is also attached.`,
+    text: `Hi ${firstName.trim() || "there"},\n\nYour PestFlow door-to-door field guide is ready: ${DOOR_TO_DOOR_GUIDE_URL}\n\nGo door-to-door, send interested homeowners a PestFlow estimate, and follow up on unanswered estimates.\n\nStart on page 2 for desktop estimate steps before a job is booked. Page 3 covers available open activity and follow-up; page 4 is a fillable lead form.\n\nThe PDF is also attached.`,
     attachments: [{ path: DOOR_TO_DOOR_GUIDE_URL, filename: "PestFlow-Door-to-Door-Field-Guide.pdf" }],
     tags: [{ name: "email_type", value: "door_to_door_guide" }],
   };
