@@ -1,4 +1,5 @@
 const form = document.querySelector('#setup-form');
+const business = document.body.dataset.business || 'angler';
 const linkOptions = new URLSearchParams(location.hash.slice(1));
 const token = linkOptions.get('key') || '';
 const isTest = linkOptions.get('test') === '1';
@@ -12,7 +13,7 @@ const entity = form.elements.entityType;
 const noEin = form.elements.noEin;
 const savedDetails = document.querySelector('#saved-details');
 const submitButton = form.querySelector('button[type=submit]');
-const savedFields = ['city','state','zip','contactName','contactEmail','contactPhone','website'];
+const savedFields = ['city','state','zip','contactName','contactEmail','contactPhone','website','address1','entityType','legalBusinessName','tradeName'];
 function updateSavedSummary() {
   const location = [form.elements.city.value, [form.elements.state.value,form.elements.zip.value].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   document.querySelector('#saved-summary').textContent = [location,form.elements.contactName.value,form.elements.contactEmail.value,form.elements.contactPhone.value].filter(Boolean).join(' · ') || 'Please add your location and contact details below.';
@@ -21,7 +22,7 @@ async function loadSavedDetails() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(),8000);
   try {
-    const response = await fetch('/api/permanent-phone/angler/context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:controller.signal});
+    const response = await fetch(`/api/permanent-phone/${business}/context`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:controller.signal});
     if (response.status === 403) {
       document.querySelector('#link-error').hidden = false;
       form.hidden = true;
@@ -30,14 +31,15 @@ async function loadSavedDetails() {
     if (!response.ok) throw new Error('Saved details unavailable');
     const context = await response.json();
     for (const name of savedFields) {
-      if (typeof context.fields?.[name] === 'string' && !form.elements[name].value) form.elements[name].value = context.fields[name];
+      if (typeof context.fields?.[name] === 'string' && form.elements[name] && !form.elements[name].value) form.elements[name].value = context.fields[name];
     }
   } catch {
     document.querySelector('.intro .lead').textContent = 'Add your EIN and confirm the business details below. PestFlow will take care of the next steps.';
   } finally {
     clearTimeout(timeout);
     updateSavedSummary();
-    savedDetails.open = savedFields.some((name) => !form.elements[name].checkValidity());
+    savedDetails.open = [...savedDetails.querySelectorAll('input,select')].some((field) => !field.checkValidity());
+    updateEin();
     submitButton.disabled = false;
     submitButton.textContent = 'Submit details →';
   }
@@ -46,14 +48,15 @@ form.addEventListener('invalid',(event) => { const details = event.target.closes
 form.addEventListener('input',updateSavedSummary);
 if (!form.hidden) loadSavedDetails();
 function updateEin() {
-  document.querySelector('#no-ein-label').hidden = entity.value !== 'sole_proprietor';
-  if (entity.value !== 'sole_proprietor') noEin.checked = false;
-  form.elements.ein.required = !noEin.checked;
-  form.elements.ein.disabled = noEin.checked;
-  if (noEin.checked) form.elements.ein.value = '';
+  const sole = entity.value === 'sole_proprietor';
+  if (document.querySelector('#no-ein-label')) document.querySelector('#no-ein-label').hidden = !sole;
+  if (!sole && noEin) noEin.checked = false;
+  form.elements.ein.required = !sole;
+  form.elements.ein.disabled = Boolean(noEin?.checked);
+  if (noEin?.checked) form.elements.ein.value = '';
 }
 entity.addEventListener('change', updateEin);
-noEin.addEventListener('change', updateEin);
+if(noEin) noEin.addEventListener('change', updateEin);
 form.elements.state.addEventListener('input', (event) => { event.target.value = event.target.value.toUpperCase(); });
 form.addEventListener('input', () => { for (const input of form.querySelectorAll('[aria-invalid]')) input.removeAttribute('aria-invalid'); });
 form.addEventListener('submit', async (event) => {
@@ -62,12 +65,12 @@ form.addEventListener('submit', async (event) => {
   const error = document.querySelector('#form-error');
   error.hidden = true;
   const values = Object.fromEntries(new FormData(form).entries());
-  values.noEin = noEin.checked;
+  values.noEin = Boolean(noEin?.checked);
   values.ein = form.elements.ein.value.trim();
   button.disabled = true;
   button.textContent = 'Sending your details…';
   try {
-    const response = await fetch('/api/permanent-phone/angler', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,submissionId,isTest,...values})});
+    const response = await fetch(`/api/permanent-phone/${business}`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,submissionId,isTest,...values})});
     const result = await response.json();
     if (!response.ok || !result.received) {
       for (const name of result.fields || []) {

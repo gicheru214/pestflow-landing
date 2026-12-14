@@ -20,6 +20,12 @@ test("EIN is required for an LLC; a sole proprietor may explicitly have no EIN",
   assert.equal(phoneSetupSchema.safeParse({...fixture(),ein:"123-45-6789"}).success, false);
   assert.equal(phoneSetupSchema.safeParse({...fixture(),ein:"",noEin:true}).success, false);
   assert.equal(phoneSetupSchema.safeParse({...fixture(),entityType:"sole_proprietor",ein:"",noEin:true}).success, true);
+  assert.equal(phoneSetupSchema.safeParse({...fixture(),entityType:"sole_proprietor",ein:"",noEin:false}).success, true);
+});
+test("sole-proprietor submission never invents a declaration that no EIN exists",()=>{
+  const email=buildPhoneSetupNotification(phoneSetupSchema.parse({...fixture(),entityType:"sole_proprietor",ein:"",noEin:false,tradeName:"Fort Bend Pest Management"}),"gabe");
+  assert.ok(email.subject.includes("Fort Bend"));assert.ok(email.text.includes("Not provided (sole proprietor)"));
+  assert.ok(email.text.includes("Business / DBA name: Fort Bend Pest Management"));assert.ok(!email.text.includes("No EIN (confirmed"));
 });
 test("business basics submit without consent, use case, volume, or attachments", () => {
   const basic=fixture();
@@ -102,4 +108,22 @@ test("provider rejection never produces a success confirmation",async()=>{
     const response=await post(url,{...fixture(),token});
     assert.equal(response.status,502);assert.equal((await response.json()).received,undefined);
   });
+});
+test("company links cannot read or submit another company’s form",async()=>{
+  const app=express();const jorgeToken=token+'jorge';const gabeToken=token+'gabe';const bodies:any[]=[];
+  app.use('/api/permanent-phone',createPermanentPhoneRouter({apiKey:'fake-key',businesses:{angler:{tokenHash,prefill:{contactName:'Angler Contact'}},jorge:{tokenHash:createHash('sha256').update(jorgeToken).digest('hex'),prefill:{contactName:'Jorge Contact',legalBusinessName:'CONFIRMED LLC',entityType:'llc'}},gabe:{tokenHash:createHash('sha256').update(gabeToken).digest('hex'),prefill:{contactName:'Gabe Contact',legalBusinessName:'Gabriel Example',entityType:'sole_proprietor'}}},fetcher:(async(_url,options)=>{bodies.push(JSON.parse(String(options?.body)));return new Response(JSON.stringify({id:'mail-'+bodies.length}));}) as typeof fetch}));
+  const server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${(server.address() as {port:number}).port}/api/permanent-phone`;
+  try{
+    assert.equal((await post(base+'/gabe/context',{token:jorgeToken})).status,403);
+    assert.equal((await post(base+'/jorge',{...fixture(),token:gabeToken})).status,403);
+    assert.equal((await post(base+'/unknown/context',{token})).status,404);
+    const context=await(await post(base+'/jorge/context',{token:jorgeToken})).json();
+    assert.equal(context.fields.legalBusinessName,'CONFIRMED LLC');assert.equal(context.fields.contactName,'Jorge Contact');
+    const sameId=fixture().submissionId;
+    assert.equal((await post(base+'/jorge',{...fixture(),submissionId:sameId,token:jorgeToken})).status,200);
+    assert.equal((await post(base+'/gabe',{...fixture(),submissionId:sameId,entityType:'sole_proprietor',ein:'',tradeName:'Fort Bend',token:gabeToken})).status,200);
+    assert.equal(bodies.length,2);assert.ok(bodies[0].subject.includes('Green Leader'));assert.ok(bodies[1].subject.includes('Fort Bend'));
+    assert.deepEqual(bodies[0].to,['tgicheru21@gmail.com']);assert.deepEqual(bodies[1].to,['tgicheru21@gmail.com']);
+  }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));}
 });
