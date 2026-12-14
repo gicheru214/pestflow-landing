@@ -33,13 +33,13 @@ async function loadSavedDetails() {
       if (typeof context.fields?.[name] === 'string' && !form.elements[name].value) form.elements[name].value = context.fields[name];
     }
   } catch {
-    document.querySelector('.intro .lead').textContent = 'Add your EIN and confirm the business details below. Trevor will take care of the next steps.';
+    document.querySelector('.intro .lead').textContent = 'Add your EIN and confirm the business details below. PestFlow will take care of the next steps.';
   } finally {
     clearTimeout(timeout);
     updateSavedSummary();
     savedDetails.open = savedFields.some((name) => !form.elements[name].checkValidity());
     submitButton.disabled = false;
-    submitButton.textContent = 'Send to Trevor →';
+    submitButton.textContent = 'Submit details →';
   }
 }
 form.addEventListener('invalid',(event) => { const details = event.target.closest('details'); if(details)details.open = true; },true);
@@ -88,6 +88,6 @@ form.addEventListener('submit', async (event) => {
     error.scrollIntoView({behavior:'smooth',block:'center'});
   } finally {
     button.disabled = false;
-    button.textContent = 'Send to Trevor →';
+    button.textContent = 'Submit details →';
   }
 });
