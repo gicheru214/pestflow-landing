@@ -23,7 +23,7 @@ export const phoneSetupSchema = z.object({
   ein: optionalText(20), noEin: z.boolean().default(false),
   address1: requiredText(), city: requiredText(),
   state: z.string().regex(/^[A-Z]{2}$/), zip: z.string().regex(/^\d{5}(-\d{4})?$/),
-  website: webUrl,
+  website: z.union([z.literal(""), webUrl]).optional().default(""),
   contactName: requiredText(),
   contactEmail: z.string().trim().email().max(254),
   contactPhone: z.string().trim().max(30).refine(isValidNanpPhone, "Enter a valid U.S. phone number."),
@@ -37,6 +37,21 @@ export const phoneSetupSchema = z.object({
   }
 });
 type Submission = z.infer<typeof phoneSetupSchema>;
+
+const prefillSchema = z.object({
+  address1: requiredText().optional(), city: requiredText().optional(),
+  state: z.string().regex(/^[A-Z]{2}$/).optional(), zip: z.string().regex(/^\d{5}(-\d{4})?$/).optional(),
+  website: webUrl.optional(), contactName: requiredText().optional(),
+  contactEmail: z.string().trim().email().max(254).optional(),
+  contactPhone: z.string().trim().max(30).refine(isValidNanpPhone).optional(),
+});
+export function phoneSetupPrefill(value: unknown) {
+  const result = prefillSchema.safeParse(value);
+  return result.success ? result.data : {};
+}
+function allowedOrigin(origin: string | undefined) {
+  return !origin || ["https://pestflow.org", "https://www.pestflow.org", ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5000", "http://localhost:5064"])].includes(origin);
+}
 
 export function validPhoneSetupToken(token: unknown, expectedHash: string | undefined): boolean {
   if (typeof token !== "string" || token.length < 32 || token.length > 200 || !/^[a-f0-9]{64}$/.test(expectedHash || "")) return false;
@@ -64,17 +79,30 @@ export function buildPhoneSetupNotification(data: Submission) {
   };
 }
 
-export function createPermanentPhoneRouter(options: { tokenHash?: string; apiKey?: string; fetcher?: typeof fetch } = {}) {
+export function createPermanentPhoneRouter(options: { tokenHash?: string; apiKey?: string; fetcher?: typeof fetch; prefill?: unknown } = {}) {
   const router = express.Router();
   const rate = new Map<string, number[]>();
   const completed = new Map<string, { hash: string; id: string }>();
   router.use((_req, res, next) => { res.setHeader("Cache-Control", "no-store"); next(); });
+  router.post("/angler/context", express.json({ limit: "2kb" }), (req, res) => {
+    const expected = options.tokenHash ?? process.env.PERMANENT_PHONE_ANGLER_TOKEN_SHA256;
+    if (!expected) return res.status(503).json({ message: "Please open the original form link." });
+    if (!allowedOrigin(req.get("origin")) || !validPhoneSetupToken(req.body?.token, expected)) {
+      return res.status(403).json({ message: "Please open the original form link." });
+    }
+    let saved: unknown = options.prefill;
+    if (saved === undefined) {
+      try { saved = JSON.parse(process.env.PERMANENT_PHONE_ANGLER_PREFILL_JSON || "{}"); }
+      catch { saved = {}; }
+    }
+    return res.json({ fields: phoneSetupPrefill(saved) });
+  });
   router.post("/angler", express.json({ limit: "20kb" }), (async (req, res) => {
     const expected = options.tokenHash ?? process.env.PERMANENT_PHONE_ANGLER_TOKEN_SHA256;
     const apiKey = options.apiKey ?? process.env.RESEND_API_KEY;
     if (!expected || !apiKey) return res.status(503).json({ message: "This form is temporarily unavailable. Please contact Trevor." });
     const origin = req.get("origin");
-    if (origin && !["https://pestflow.org", "https://www.pestflow.org", ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5000", "http://localhost:5064"])].includes(origin)) {
+    if (!allowedOrigin(origin)) {
       return res.status(403).json({ message: "Please open the original form link." });
     }
     const { token, ...fields } = req.body || {};
