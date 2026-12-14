@@ -10,6 +10,41 @@ if (!/^[A-Za-z0-9_-]{40,100}$/.test(token)) {
 }
 const entity = form.elements.entityType;
 const noEin = form.elements.noEin;
+const savedDetails = document.querySelector('#saved-details');
+const submitButton = form.querySelector('button[type=submit]');
+const savedFields = ['city','state','zip','contactName','contactEmail','contactPhone','website'];
+function updateSavedSummary() {
+  const location = [form.elements.city.value, [form.elements.state.value,form.elements.zip.value].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  document.querySelector('#saved-summary').textContent = [location,form.elements.contactName.value,form.elements.contactEmail.value,form.elements.contactPhone.value].filter(Boolean).join(' · ') || 'Please add your location and contact details below.';
+}
+async function loadSavedDetails() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),8000);
+  try {
+    const response = await fetch('/api/permanent-phone/angler/context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:controller.signal});
+    if (response.status === 403) {
+      document.querySelector('#link-error').hidden = false;
+      form.hidden = true;
+      return;
+    }
+    if (!response.ok) throw new Error('Saved details unavailable');
+    const context = await response.json();
+    for (const name of savedFields) {
+      if (typeof context.fields?.[name] === 'string' && !form.elements[name].value) form.elements[name].value = context.fields[name];
+    }
+  } catch {
+    document.querySelector('.intro .lead').textContent = 'Add your EIN and confirm the business details below. Trevor will take care of the next steps.';
+  } finally {
+    clearTimeout(timeout);
+    updateSavedSummary();
+    savedDetails.open = savedFields.some((name) => !form.elements[name].checkValidity());
+    submitButton.disabled = false;
+    submitButton.textContent = 'Send to Trevor →';
+  }
+}
+form.addEventListener('invalid',(event) => { const details = event.target.closest('details'); if(details)details.open = true; },true);
+form.addEventListener('input',updateSavedSummary);
+if (!form.hidden) loadSavedDetails();
 function updateEin() {
   document.querySelector('#no-ein-label').hidden = entity.value !== 'sole_proprietor';
   if (entity.value !== 'sole_proprietor') noEin.checked = false;

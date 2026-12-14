@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import express from "express";
-import { phoneSetupSchema, buildPhoneSetupNotification, createPermanentPhoneRouter, validPhoneSetupToken } from "./permanent-phone";
+import { phoneSetupSchema, buildPhoneSetupNotification, createPermanentPhoneRouter, validPhoneSetupToken, phoneSetupPrefill } from "./permanent-phone";
 
 const token = "unit-test-private-token-".repeat(3);
 const tokenHash = createHash("sha256").update(token).digest("hex");
@@ -53,8 +53,12 @@ test("unconfigured or mismatched private links fail closed", () => {
   assert.equal(validPhoneSetupToken(token+"x",tokenHash),false);
   assert.equal(validPhoneSetupToken(token,undefined),false);
 });
+test("saved details never include EIN, legal-name guesses, or unknown settings", () => {
+  assert.deepEqual(phoneSetupPrefill({city:"Yantis",state:"TX",zip:"75497",contactName:"Morgan Example",ein:"12-3456789",legalBusinessName:"Guess",secret:"hidden"}),{city:"Yantis",state:"TX",zip:"75497",contactName:"Morgan Example"});
+  assert.equal(phoneSetupSchema.safeParse({...fixture(),website:""}).success,true);
+});
 async function withServer(fetcher: typeof fetch, fn: (url:string)=>Promise<void>) {
-  const app=express();app.use("/api/permanent-phone",createPermanentPhoneRouter({tokenHash,apiKey:"fake-key",fetcher}));
+  const app=express();app.use("/api/permanent-phone",createPermanentPhoneRouter({tokenHash,apiKey:"fake-key",fetcher,prefill:{city:"Yantis",contactName:"Morgan Example",ein:"must-not-return"}}));
   const server=app.listen(0,"127.0.0.1");
   await new Promise<void>((resolve)=>server.once("listening",resolve));
   const address=server.address() as {port:number};
@@ -62,6 +66,16 @@ async function withServer(fetcher: typeof fetch, fn: (url:string)=>Promise<void>
   finally {await new Promise<void>((resolve,reject)=>server.close((err)=>err?reject(err):resolve()));}
 }
 const post=(url:string,body:unknown,origin="https://pestflow.org")=>fetch(url,{method:"POST",headers:{"Content-Type":"application/json",origin},body:JSON.stringify(body)});
+test("saved contact details require the same private link and origin",async()=>{
+  await withServer((async()=>{throw Error('Context lookup must not send an email');}) as typeof fetch,async(url)=>{
+    const contextUrl=url+'/context';
+    assert.equal((await post(contextUrl,{token:"wrong"})).status,403);
+    assert.equal((await post(contextUrl,{token},"https://attacker.example")).status,403);
+    const response=await post(contextUrl,{token});
+    assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+    assert.deepEqual(await response.json(),{fields:{city:"Yantis",contactName:"Morgan Example"}});
+  });
+});
 test("invalid link, foreign origin, and invalid data never send email",async()=>{
   let calls=0;
   await withServer((async()=>{calls++;return new Response(JSON.stringify({id:"email-1"}));}) as typeof fetch,async(url)=>{
