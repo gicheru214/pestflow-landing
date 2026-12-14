@@ -7,15 +7,11 @@ import { phoneSetupSchema, buildPhoneSetupNotification, createPermanentPhoneRout
 const token = "unit-test-private-token-".repeat(3);
 const tokenHash = createHash("sha256").update(token).digest("hex");
 export const fixture = () => ({
-  submissionId: randomUUID(), legalBusinessName: "Fictional Pest Company LLC", tradeName: "Fictional Pest",
-  industry: "Pest control", entityType: "llc", ein: "12-3456789", noEin: false, registrationCountry: "US",
-  address1: "123 Example Street", address2: "", city: "Tyler", state: "TX", zip: "75701",
-  website: "https://example.com", contactName: "Morgan Example", contactTitle: "Owner",
-  contactEmail: "test@example.com", contactPhone: "9035550123", messageTypes: ["appointments", "support"],
-  monthlyVolume: "500", sampleMessage: "Fictional Pest: your visit is tomorrow. Reply STOP to opt out.",
-  secondSample: "", consentMethod: "website", consentDescription: "Customers choose our separate optional SMS checkbox before submitting their form.",
-  consentEvidenceUrl: "https://example.com/consent", evidence: [], privacyPolicyUrl: "", termsUrl: "",
-  notes: "", authorized: true, isTest: true,
+  submissionId: randomUUID(), legalBusinessName: "Fictional Pest Company LLC",
+  entityType: "llc", ein: "12-3456789", noEin: false,
+  address1: "123 Example Street", city: "Tyler", state: "TX", zip: "75701",
+  website: "https://example.com", contactName: "Morgan Example",
+  contactEmail: "test@example.com", contactPhone: "9035550123", isTest: true,
 });
 
 test("EIN is required for an LLC; a sole proprietor may explicitly have no EIN", () => {
@@ -25,29 +21,32 @@ test("EIN is required for an LLC; a sole proprietor may explicitly have no EIN",
   assert.equal(phoneSetupSchema.safeParse({...fixture(),ein:"",noEin:true}).success, false);
   assert.equal(phoneSetupSchema.safeParse({...fixture(),entityType:"sole_proprietor",ein:"",noEin:true}).success, true);
 });
-test("consent evidence and authorization cannot be omitted", () => {
-  assert.equal(phoneSetupSchema.safeParse({...fixture(),consentEvidenceUrl:""}).success, false);
-  assert.equal(phoneSetupSchema.safeParse({...fixture(),authorized:false}).success, false);
+test("business basics submit without consent, use case, volume, or attachments", () => {
+  const basic=fixture();
+  assert.equal(phoneSetupSchema.safeParse(basic).success, true);
+  for(const removed of ["consentEvidenceUrl","messageTypes","monthlyVolume","sampleMessage","evidence","authorized","industry","contactTitle"]){
+    assert.ok(!(removed in basic));
+  }
   assert.equal(phoneSetupSchema.safeParse({...fixture(),to:["stranger@example.com"]}).success, false);
 });
-test("uploads must match their declared file types and limits", () => {
-  const pdf={filename:"consent.pdf",type:"application/pdf",content:Buffer.from("%PDF-1.7\nExample consent").toString("base64")};
-  assert.equal(phoneSetupSchema.safeParse({...fixture(),consentEvidenceUrl:"",evidence:[pdf]}).success,true);
-  assert.equal(phoneSetupSchema.safeParse({...fixture(),evidence:[{...pdf,type:"image/png"}]}).success,false);
-  assert.equal(phoneSetupSchema.safeParse({...fixture(),evidence:[{...pdf,filename:"../../consent.pdf"}]}).success,false);
+test("business name, address, website, and contact details are still validated", () => {
+  for(const [field,value] of [["legalBusinessName",""],["address1",""],["contactName",""],["contactEmail","invalid"],["website","javascript:alert(1)"],["contactPhone","123"]]){
+    assert.equal(phoneSetupSchema.safeParse({...fixture(),[field]:value}).success,false,field);
+  }
 });
 test("notifications include only actual submitted details and escape HTML", () => {
-  const data=phoneSetupSchema.parse({...fixture(),legalBusinessName:'Example <script>alert(1)</script>',notes:"Actual submitted note"});
+  const data=phoneSetupSchema.parse({...fixture(),legalBusinessName:'Example <script>alert(1)</script>'});
   const email=buildPhoneSetupNotification(data);
   assert.deepEqual(email.to,["tgicheru21@gmail.com"]);
   assert.equal(email.reply_to,"test@example.com");
   assert.ok(email.text.includes("12-3456789"));
   assert.ok(email.html.includes("&lt;script&gt;"));
   assert.ok(!email.html.includes("<script>"));
-  assert.ok(!email.text.includes("Address line 2:"));
-  assert.ok(!email.text.includes("Privacy policy:"));
+  for(const removed of ["Consent", "Message types:", "Estimated messages", "Sample message:", "Privacy policy:", "Industry:"]){
+    assert.ok(!email.text.includes(removed));
+  }
   assert.ok(!email.text.includes(token));
-  assert.ok(email.text.includes("Actual submitted note"));
+  assert.ok(!("attachments" in email));
 });
 test("unconfigured or mismatched private links fail closed", () => {
   assert.equal(validPhoneSetupToken(token,tokenHash),true);
@@ -80,7 +79,7 @@ test("success sends only to Trevor; repeat submission is idempotent; changed con
     assert.equal(response.status,200);
     const result=await response.json();assert.equal(result.received,true);assert.equal(result.reference,submission.submissionId);
     assert.equal((await post(url,submission)).status,200);
-    assert.equal((await post(url,{...submission,notes:"Changed"})).status,409);
+    assert.equal((await post(url,{...submission,legalBusinessName:"Changed Company LLC"})).status,409);
     assert.equal(bodies.length,1);assert.deepEqual(bodies[0].to,["tgicheru21@gmail.com"]);
   });
 });
