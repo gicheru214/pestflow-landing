@@ -13,11 +13,21 @@ import { sql } from "drizzle-orm";
 import { db } from "./db";
 import { createBlockedIpMiddleware } from "./blocked-ip";
 import { createBlockedSubmissionIdentityMiddleware } from "./blocked-identity";
+import { createPermanentPhoneRouter } from "./permanent-phone";
 
 const app = express();
 const httpServer = createServer(app);
 
 app.use(createBlockedIpMiddleware());
+// This private intake parses its own body and never enters request-body logging.
+app.use("/api/permanent-phone", createPermanentPhoneRouter());
+app.use("/phone-setup", (_req, res, next) => {
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
 
 declare module "http" {
   interface IncomingMessage {
