@@ -3,6 +3,7 @@ import path from "path";
 import fs from "fs";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { privateLeadFeed } from "./private-lead-feed";
 import { insertJobSchema, insertCustomerSchema, insertServiceSchema, insertInvoiceSchema, insertSubmissionSchema } from "@shared/schema";
 import { leadAdSourceFromRequest, MARKETING_ATTRIBUTION_COOKIE } from "@shared/lead-ad-source";
 import { isValidNanpPhone, nanpNationalDigits } from "@shared/phone";
@@ -652,19 +653,11 @@ export async function registerRoutes(
     res.setHeader("Access-Control-Allow-Headers", "x-audit-secret, x-admin-password, content-type");
     res.sendStatus(204);
   });
-  app.get("/api/audit-leads", async (req, res) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cache-Control", "no-store");
-    if (!hasAuditAccess(req)) {
-      return res.status(401).json({ error: "Unauthorized" });
-    }
-    try {
-      const allSubmissions = await getAuditSubmissionsWithMetaStatus();
-      res.json(allSubmissions);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch audit leads" });
-    }
-  });
+  app.get("/api/audit-leads", privateLeadFeed({
+    authorize: hasAuditAccess,
+    load: getAuditSubmissionsWithMetaStatus,
+    errorMessage: "Failed to fetch audit leads",
+  }));
   app.get("/api/prospect-tracking-summary", async (req, res) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Cache-Control", "no-store");
