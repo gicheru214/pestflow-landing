@@ -40,6 +40,11 @@ const STATIC_PAGES: SeoPage[] = [
     description: "Read PestFlow's accessibility goals, supported measures, and how to request assistance or report a barrier.",
   },
   {
+    path: "/refund-policy",
+    title: "PestFlow Refund Policy",
+    description: "PestFlow subscription payments are non-refundable, including unused months on annual plans, except where required by law.",
+  },
+  {
     path: "/about",
     title: "About PestFlow | Pest Control Business Software",
     description: "Learn about PestFlow, the pest control business software product operated by Reflectly AI, Inc.",

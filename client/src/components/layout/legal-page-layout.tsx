@@ -7,6 +7,7 @@ type LegalPageLayoutProps = {
   eyebrow: string;
   title: string;
   description: string;
+  showCompanyInfo?: boolean;
   children: ReactNode;
 };
 
@@ -14,6 +15,7 @@ export function LegalPageLayout({
   eyebrow,
   title,
   description,
+  showCompanyInfo = true,
   children,
 }: LegalPageLayoutProps) {
   return (
@@ -36,7 +38,9 @@ export function LegalPageLayout({
                 <Link href="/" className="font-medium text-slate-700 underline underline-offset-4">
                   Back to PestFlow
                 </Link>
-                <span>Reflectly AI, Inc. is the Texas-based company behind PestFlow.</span>
+                {showCompanyInfo && (
+                  <span>Reflectly AI, Inc. is the Texas-based company behind PestFlow.</span>
+                )}
               </div>
             </div>
           </div>
