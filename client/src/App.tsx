@@ -13,6 +13,7 @@ import Contact from "@/pages/contact";
 import Privacy from "@/pages/privacy";
 import DataDeletion from "@/pages/data-deletion";
 import Terms from "@/pages/terms";
+import RefundPolicy from "@/pages/refund-policy";
 import Accessibility from "@/pages/accessibility";
 import Onboarding from "@/pages/onboarding";
 import Admin from "@/pages/admin";
@@ -57,6 +58,7 @@ function AppRouter() {
         <Route path="/privacy-policy">{() => <ExternalRedirect to="/privacy" />}</Route>
         <Route path="/data-deletion" component={DataDeletion} />
         <Route path="/terms" component={Terms} />
+        <Route path="/refund-policy" component={RefundPolicy} />
         <Route path="/accessibility" component={Accessibility} />
         <Route path="/onboarding" component={Onboarding} />
         <Route path="/admin" component={Admin} />

@@ -64,6 +64,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a href="/refund-policy" className="hover:text-primary transition-colors">
+                  Refund Policy
+                </a>
+              </li>
+              <li>
                 <Link href="/accessibility" className="hover:text-primary transition-colors">
                   Accessibility
                 </Link>
@@ -92,6 +97,9 @@ export function Footer() {
             <Link href="/terms" className="hover:text-primary transition-colors">
               Terms &amp; Conditions
             </Link>
+            <a href="/refund-policy" className="hover:text-primary transition-colors">
+              Refund Policy
+            </a>
             <Link href="/accessibility" className="hover:text-primary transition-colors">
               Accessibility
             </Link>
