@@ -8,10 +8,16 @@ export default function RefundPolicy() {
       showCompanyInfo={false}
       description="PestFlow subscription payments are non-refundable, except where required by law."
     >
-      <h2 className="text-2xl">No refunds for unused months</h2>
+      <h2 className="text-2xl">No refunds or credits for unused time</h2>
       <p className="mt-3 leading-7 text-slate-700">
-        If you cancel an annual plan or stop using PestFlow before the end of your
-        subscription year, we do not refund any unused months.
+        We do not issue partial refunds for unused days in a month or for unused
+        months on an annual plan. We do not give account credits for unused time.
+      </p>
+
+      <h2 className="mt-10 text-2xl">Access after cancellation</h2>
+      <p className="mt-3 leading-7 text-slate-700">
+        If you cancel, you can keep using PestFlow through the end of the billing
+        period you’ve already paid for.
       </p>
 
       <h2 className="mt-10 text-2xl">Billing questions</h2>

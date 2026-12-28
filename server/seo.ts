@@ -42,7 +42,7 @@ const STATIC_PAGES: SeoPage[] = [
   {
     path: "/refund-policy",
     title: "PestFlow Refund Policy",
-    description: "PestFlow subscription payments are non-refundable, including unused months on annual plans, except where required by law.",
+    description: "PestFlow does not issue refunds or credits for unused time, except where required by law. Access continues through the paid billing period.",
   },
   {
     path: "/about",
